@@ -1,0 +1,264 @@
+{
+  "new_user2": {
+    "weights": {
+      "color_style": 0.16939994322578175,
+      "brushwork_style": 0.15410129595364017,
+      "composition_style": 0.15785797020569298,
+      "lighting_style": 0.18342279547330173,
+      "line_character": 0.18111669918794315,
+      "shading_style": 0.15410129595364017
+    },
+    "saved_images": [
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "janet-fish_nasturtiums-and-pink-cups-1981.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Contemporary_Realism/janet-fish_nasturtiums-and-pink-cups-1981.jpg",
+        "genre": "",
+        "id": "janet-fish_nasturtiums-and-pink-cups-1981.jpg",
+        "score": 0.6451113097846484
+      },
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "leonardo-da-vinci_design-for-a-flying-machine-1.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/High_Renaissance/leonardo-da-vinci_design-for-a-flying-machine-1.jpg",
+        "genre": "",
+        "id": "leonardo-da-vinci_design-for-a-flying-machine-1.jpg",
+        "score": 0.6466087697949402
+      },
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "pisanello_study-of-the-head-of-a-horse-1439.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Early_Renaissance/pisanello_study-of-the-head-of-a-horse-1439.jpg",
+        "genre": "",
+        "id": "pisanello_study-of-the-head-of-a-horse-1439.jpg",
+        "score": 0.8617420558522598
+      },
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "rudolf-schweitzer-cumpana_turnul-sighi-oarei-1930.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Impressionism/rudolf-schweitzer-cumpana_turnul-sighi-oarei-1930.jpg",
+        "genre": "",
+        "id": "rudolf-schweitzer-cumpana_turnul-sighi-oarei-1930.jpg",
+        "score": 0.6415188369896282
+      }
+    ],
+    "updated_at": "2026-05-08T21:24:04"
+  },
+  "new_user3": {
+    "weights": {
+      "color_style": 0.17578627612114897,
+      "brushwork_style": 0.1754377239901923,
+      "composition_style": 0.15720678528413862,
+      "lighting_style": 0.1686636474430173,
+      "line_character": 0.15846934826378956,
+      "shading_style": 0.1644362188977133
+    },
+    "saved_images": [
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "billy-apple_cut-1964.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Pop_Art/billy-apple_cut-1964.jpg",
+        "genre": "",
+        "id": "billy-apple_cut-1964.jpg",
+        "score": 0.6859008458625865
+      },
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "marie-bracquemond_woman-with-an-umbrella-1880.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Impressionism/marie-bracquemond_woman-with-an-umbrella-1880.jpg",
+        "genre": "",
+        "id": "marie-bracquemond_woman-with-an-umbrella-1880.jpg",
+        "score": 0.68140035042347
+      },
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "burhan-dogancay_cheerful-ribbons-1978.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Abstract_Expressionism/burhan-dogancay_cheerful-ribbons-1978.jpg",
+        "genre": "",
+        "id": "burhan-dogancay_cheerful-ribbons-1978.jpg",
+        "score": 0.7116067946123951
+      },
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "ellsworth-kelly_summer-blue-curve-1984.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Pop_Art/ellsworth-kelly_summer-blue-curve-1984.jpg",
+        "genre": "",
+        "id": "ellsworth-kelly_summer-blue-curve-1984.jpg",
+        "score": 0.7349314324387106
+      },
+      {
+        "artist": "",
+        "caption": "",
+        "filename": "menez_sem-t-tulo-1991.jpg",
+        "filepath": "/kaggle/input/datasets/saniyakondkar1/wikiart-2k/wikiart_5k/Naive_Art_Primitivism/menez_sem-t-tulo-1991.jpg",
+        "genre": "",
+        "id": "menez_sem-t-tulo-1991.jpg",
+        "score": 0.7604914618988763
+      }
+    ],
+    "updated_at": "2026-05-08T21:30:32"
+  },
+  "new_user": {
+    "weights": {
+      "color_style": 0.16674926390426625,
+      "brushwork_style": 0.16395986749802033,
+      "composition_style": 0.16120217877610224,
+      "lighting_style": 0.18807240888296406,
+      "line_character": 0.17161184655459355,
+      "shading_style": 0.1484044343840534
+    },
+    "saved_images": [
+      {
+        "artist": "leonardo-da-vinci",
+        "filename": "leonardo-da-vinci_design-for-a-flying-machine-1.jpg",
+        "filepath": "wikiart_5k/High_Renaissance/leonardo-da-vinci_design-for-a-flying-machine-1.jpg",
+        "genre": "High_Renaissance",
+        "id": "leonardo-da-vinci_design-for-a-flying-machine-1.jpg",
+        "score": 0.6666993478152686
+      },
+      {
+        "artist": "pisanello",
+        "filename": "pisanello_study-of-the-head-of-a-horse-1439.jpg",
+        "filepath": "wikiart_5k/Early_Renaissance/pisanello_study-of-the-head-of-a-horse-1439.jpg",
+        "genre": "Early_Renaissance",
+        "id": "pisanello_study-of-the-head-of-a-horse-1439.jpg",
+        "score": 0.878535216267202
+      },
+      {
+        "artist": "rudolf-schweitzer-cumpana",
+        "filename": "rudolf-schweitzer-cumpana_turnul-sighi-oarei-1930.jpg",
+        "filepath": "wikiart_5k/Impressionism/rudolf-schweitzer-cumpana_turnul-sighi-oarei-1930.jpg",
+        "genre": "Impressionism",
+        "id": "rudolf-schweitzer-cumpana_turnul-sighi-oarei-1930.jpg",
+        "score": 0.6464848529734345
+      },
+      {
+        "artist": "isaac-levitan",
+        "filename": "isaac-levitan_before-the-thunderstorm-1893-1.jpg",
+        "filepath": "wikiart_5k/Realism/isaac-levitan_before-the-thunderstorm-1893-1.jpg",
+        "genre": "Realism",
+        "id": "isaac-levitan_before-the-thunderstorm-1893-1.jpg",
+        "score": 0.6427923583445094
+      },
+      {
+        "artist": "alex-hay",
+        "filename": "alex-hay_gray-wood-2003.jpg",
+        "filepath": "wikiart_5k/Minimalism/alex-hay_gray-wood-2003.jpg",
+        "genre": "Minimalism",
+        "id": "alex-hay_gray-wood-2003.jpg",
+        "score": 0.6552363859457384
+      },
+      {
+        "artist": "helen-frankenthaler",
+        "filename": "helen-frankenthaler_springscape-1975.jpg",
+        "filepath": "wikiart_5k/Color_Field_Painting/helen-frankenthaler_springscape-1975.jpg",
+        "genre": "Color_Field_Painting",
+        "id": "helen-frankenthaler_springscape-1975.jpg",
+        "score": 0.6485287359580928
+      },
+      {
+        "artist": "andre-bauchant",
+        "filename": "andre-bauchant_cinq-personnages-dans-un-paysage-de-montagne-1953.jpg",
+        "filepath": "wikiart_5k/Naive_Art_Primitivism/andre-bauchant_cinq-personnages-dans-un-paysage-de-montagne-1953.jpg",
+        "genre": "Naive_Art_Primitivism",
+        "id": "andre-bauchant_cinq-personnages-dans-un-paysage-de-montagne-1953.jpg",
+        "score": 0.6924627094262819
+      },
+      {
+        "artist": "gilles-aillaud",
+        "filename": "gilles-aillaud_delta-1992.jpg",
+        "filepath": "wikiart_5k/Contemporary_Realism/gilles-aillaud_delta-1992.jpg",
+        "genre": "Contemporary_Realism",
+        "id": "gilles-aillaud_delta-1992.jpg",
+        "score": 0.6841897923951595
+      },
+      {
+        "artist": "janet-fish",
+        "filename": "janet-fish_nasturtiums-and-pink-cups-1981.jpg",
+        "filepath": "wikiart_5k/Contemporary_Realism/janet-fish_nasturtiums-and-pink-cups-1981.jpg",
+        "genre": "Contemporary_Realism",
+        "id": "janet-fish_nasturtiums-and-pink-cups-1981.jpg",
+        "score": 0.643450324230243
+      },
+      {
+        "artist": "pyotr-konchalovsky",
+        "filename": "pyotr-konchalovsky_siberia-taiga-1902.jpg",
+        "filepath": "wikiart_5k/Impressionism/pyotr-konchalovsky_siberia-taiga-1902.jpg",
+        "genre": "Impressionism",
+        "id": "pyotr-konchalovsky_siberia-taiga-1902.jpg",
+        "score": 0.6562791254434688
+      },
+      {
+        "artist": "gulacsy-lajos",
+        "filename": "gulacsy-lajos_the-madman-and-the-soldier-1911.jpg",
+        "filepath": "wikiart_5k/Symbolism/gulacsy-lajos_the-madman-and-the-soldier-1911.jpg",
+        "genre": "Symbolism",
+        "id": "gulacsy-lajos_the-madman-and-the-soldier-1911.jpg",
+        "score": 0.7109709605920994
+      },
+      {
+        "artist": "abraham-manievich",
+        "filename": "abraham-manievich_flowers-vase-on-a-hamper.jpg",
+        "filepath": "wikiart_5k/Realism/abraham-manievich_flowers-vase-on-a-hamper.jpg",
+        "genre": "Realism",
+        "id": "abraham-manievich_flowers-vase-on-a-hamper.jpg",
+        "score": 0.6862223816004722,
+        "source": "main"
+      },
+      {
+        "artist": "henri-matisse",
+        "explanation": "You resemble fernand-leger, who was influenced by Henri Matisse.",
+        "filename": "henri-matisse_notre-dame.jpg",
+        "filepath": "wikiart_5k/Pointillism/henri-matisse_notre-dame.jpg",
+        "genre": "Pointillism",
+        "id": "henri-matisse_notre-dame.jpg",
+        "influence_artist": "Henri Matisse",
+        "matched_artist": "fernand-leger",
+        "score": 0.6500745724239584,
+        "source": "influence"
+      },
+      {
+        "artist": "pablo-picasso",
+        "explanation": "You resemble piet-mondrian, who was influenced by Pablo Picasso.",
+        "filename": "pablo-picasso_couple-of-dancers-1915.jpg",
+        "filepath": "wikiart_5k/Synthetic_Cubism/pablo-picasso_couple-of-dancers-1915.jpg",
+        "genre": "Synthetic_Cubism",
+        "id": "pablo-picasso_couple-of-dancers-1915.jpg",
+        "influence_artist": "Pablo Picasso",
+        "matched_artist": "piet-mondrian",
+        "score": 0.5954436588318691,
+        "source": "influence"
+      },
+      {
+        "artist": "pablo-picasso",
+        "explanation": "You resemble piet-mondrian, who was influenced by Pablo Picasso.",
+        "filename": "pablo-picasso_figure.jpg",
+        "filepath": "wikiart_5k/Synthetic_Cubism/pablo-picasso_figure.jpg",
+        "genre": "Synthetic_Cubism",
+        "id": "pablo-picasso_figure.jpg",
+        "influence_artist": "Pablo Picasso",
+        "matched_artist": "piet-mondrian",
+        "score": 0.6230912175027121,
+        "source": "influence"
+      },
+      {
+        "artist": "yiannis-tsaroychis",
+        "filename": "yiannis-tsaroychis_sailor-on-pink-background.jpg",
+        "filepath": "wikiart_5k/New_Realism/yiannis-tsaroychis_sailor-on-pink-background.jpg",
+        "genre": "New_Realism",
+        "id": "yiannis-tsaroychis_sailor-on-pink-background.jpg",
+        "score": 0.70112539313464,
+        "source": "main"
+      }
+    ],
+    "updated_at": "2026-05-09T05:55:17"
+  }
+}
