@@ -5,8 +5,8 @@ import re
 # LOAD DATASETS
 # =========================================================
 
-df_main = pd.read_csv("/home/ragini/Desktop/sem_8/rec_sys/project/code/wikiart_images/manifest.csv")
-df_meta = pd.read_csv("/home/ragini/Desktop/sem_8/rec_sys/project/code/PainterPalette.csv")
+df_main = pd.read_csv("wikiart_images/manifest.csv")
+df_meta = pd.read_csv("PainterPalette.csv")
 
 # =========================================================
 # NORMALIZATION FUNCTION

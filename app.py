@@ -32,6 +32,9 @@ FEATURE_CSV_PATH = Path(
 COLD_START_CSV_PATH = Path(
     os.environ.get("ARTREF_COLD_START_CSV", BASE_DIR / "cold_start_images.csv")
 ).expanduser()
+COLD_START_DIR = Path(
+    os.environ.get("ARTREF_COLD_START_DIR", BASE_DIR / "cold_start_images")
+).expanduser()
 ARTIST_PROFILE_CSV_PATH = Path(
     os.environ.get("ARTREF_ARTIST_PROFILE_CSV", BASE_DIR / "artists_with_influences_profile.csv")
 ).expanduser()
@@ -407,7 +410,7 @@ def load_cold_start_rows() -> list[dict]:
         rows = load_csv_rows(COLD_START_CSV_PATH)
         if rows:
             return rows
-    return load_feature_rows()[:20]
+    return load_feature_rows()[:135]
 
 
 def load_artist_profile_rows() -> list[dict]:
@@ -984,7 +987,7 @@ def api_profile_upload():
 
 @app.route("/api/cold-start", methods=["GET"])
 def api_cold_start():
-    count = int(request.args.get("count", 20))
+    count = int(request.args.get("count", 135))
     try:
         rows = load_cold_start_rows()
     except FileNotFoundError as exc:
@@ -1015,22 +1018,48 @@ def api_profile_cold_start():
     if not liked_ids:
         return jsonify({"error": "Select at least one artwork."}), 400
 
+    # Build a lookup from image_name → feature row, checking cold-start CSV first,
+    # then falling back to the main feature CSV.
+    cold_start_lookup: dict[str, dict] = {}
+    if COLD_START_CSV_PATH.exists():
+        for row in load_csv_rows(COLD_START_CSV_PATH):
+            item_id = row_item_id(row)
+            if item_id:
+                cold_start_lookup[item_id] = row
+
     try:
-        rows = load_feature_rows()
-    except FileNotFoundError as exc:
-        return jsonify({"error": str(exc)}), 404
+        feature_lookup: dict[str, dict] = {
+            row_item_id(row): row for row in load_feature_rows()
+        }
+    except FileNotFoundError:
+        feature_lookup = {}
 
     attrs_list = []
-    found_ids = set()
-    for row in rows:
-        item_id = row_item_id(row)
-        if item_id in liked_ids:
+    found_ids: set[str] = set()
+    for item_id in liked_ids:
+        row = cold_start_lookup.get(item_id) or feature_lookup.get(item_id)
+        if row is None:
+            continue
+        # If the row already has pre-computed feature columns, use them.
+        # Otherwise fall back to extracting features from the image file on disk.
+        try:
             attrs_list.append(attrs_from_feature_row(row))
             found_ids.add(item_id)
+        except Exception:
+            image_path = Path(row_filepath(row))
+            if not image_path.is_absolute():
+                image_path = COLD_START_DIR / image_path
+            if image_path.exists():
+                try:
+                    dimensions.DEBUG_VISUALS = False
+                    attrs_list.append(dimensions.extract_all_attributes(str(image_path)))
+                    found_ids.add(item_id)
+                except Exception:
+                    pass
 
     missing = sorted(set(liked_ids) - found_ids)
     if missing:
-        return jsonify({"error": f"Liked image(s) not found in feature CSV: {missing}"}), 404
+        return jsonify({"error": f"Liked image(s) not found: {missing}"}), 404
 
     profile = update_profile_with_attrs(user["id"], attrs_list, "cold_start")
     for item_id in liked_ids:
@@ -1285,6 +1314,13 @@ def serve_image():
     for candidate in candidates:
         if candidate.is_file():
             return send_file(candidate)
+
+    # Also search inside the cold-start images folder (genre sub-directories)
+    if COLD_START_DIR.exists():
+        filename = Path(path_value).name
+        for cold_img in COLD_START_DIR.rglob(filename):
+            if cold_img.is_file():
+                return send_file(cold_img)
 
     image_index = get_image_index()
     for key in (local_image_key(path_value), path.name):

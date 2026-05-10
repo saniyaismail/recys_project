@@ -16,13 +16,13 @@ import dimensions
 # =========================================================
 # CONFIG
 # =========================================================
-IMAGE_ROOT = "/kaggle/input/datasets/saniyakondkar1/wikiart-2k"
+IMAGE_ROOT = "wikiart_images"
 
-MANIFEST_CSV = "/kaggle/input/datasets/raginimetlapalli/manifest/manifest.csv"
+MANIFEST_CSV = "wikiart_images/manifest.csv"
 
-INFLUENCE_CSV = "/kaggle/input/datasets/raginimetlapalli/artist-influence-csv/artist_influences_processed.csv"
+INFLUENCE_CSV = "artist_influences_processed.csv"
 
-OUTPUT_CSV = "/kaggle/working/artists_with_influences_profile.csv"
+OUTPUT_CSV = "artists_with_influences_profile.csv"
 
 
 # =========================================================

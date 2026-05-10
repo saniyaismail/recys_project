@@ -516,7 +516,7 @@
       <div>
         <div class="panel-title">Cold Start Selection</div>
         <h2>Choose artworks you like</h2>
-        <p class="desc">These examples come from <code>cold_start_images.csv</code>. They will not be repeated in your recommendation results.</p>
+        <!-- <p class="desc">These examples come from <code>cold_start_images.csv</code>. They will not be repeated in your recommendation results.</p> -->
       </div>
       <div class="meta" id="coldStartCount"></div>
     </div>
@@ -823,7 +823,7 @@
     }
     setStatus('Loading cold-start examples');
     try {
-      const res = await fetch('/api/cold-start?count=20');
+      const res = await fetch('/api/cold-start?count=135');
       const data = await parseJsonResponse(res);
       if (!res.ok) throw new Error(data.error || 'Could not load examples');
       selectedColdIds.clear();

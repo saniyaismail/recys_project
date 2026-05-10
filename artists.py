@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Load CSV
-df = pd.read_csv("/home/ragini/Desktop/sem_8/rec_sys/project/code/wikiart_images/manifest.csv")
+df = pd.read_csv("wikiart_images/manifest.csv")
 
 # ---------------------------------------------------
 # 1. Unique artist list
