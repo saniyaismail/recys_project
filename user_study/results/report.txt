@@ -1,0 +1,37 @@
+ARTREF USER STUDY REPORT
+==================================================
+
+Participants: 20
+Total evaluations: 60
+
+SUMMARY STATISTICS
+------------------------------
+
+Metric: accuracy
+Baseline Mean : 2.85
+Proposed Mean : 4.283
+Improvement   : 1.433
+
+Metric: diversity
+Baseline Mean : 3.1
+Proposed Mean : 4.0
+Improvement   : 0.9
+
+
+Metric: novelty
+Baseline Mean : 2.95
+Proposed Mean : 4.1
+Improvement   : 1.15
+
+
+Metric: serendipity
+Baseline Mean : 3.05
+Proposed Mean : 4.167
+Improvement   : 1.117
+
+
+PREFERENCE ANALYSIS
+------------------------------
+Proposed preferred: 93.33%
+Baseline preferred: 3.33%
+About the same: 3.33%

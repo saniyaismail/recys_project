@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtRef — User Study</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #f7f6f3; color: #1a1a18; min-height: 100vh; }
+.page { display: none; padding: 2rem; max-width: 880px; margin: 0 auto; }
+.page.active { display: block; }
+.nav-bar { background: #fff; border-bottom: 0.5px solid #e0ddd4; padding: 0 2rem; height: 52px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-size: 15px; font-weight: 500; color: #1a1a18; }
+.nav-logo span { color: #7f77dd; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.nav-pid { font-size: 11px; color: #888780; font-family: monospace; }
+.nav-save { font-size: 11px; color: #1d9e75; cursor: pointer; padding: 3px 8px; border: 0.5px solid #5dcaa5; border-radius: 4px; background: #e1f5ee; }
+.progress-bar { height: 3px; background: #e0ddd4; margin-bottom: 2rem; border-radius: 2px; }
+.progress-fill { height: 100%; background: #7f77dd; border-radius: 2px; transition: width 0.4s ease; }
+.card { background: #fff; border: 0.5px solid #e0ddd4; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+.card-title { font-size: 18px; font-weight: 500; margin-bottom: 0.5rem; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 8px; border: 0.5px solid #c8c6bc; background: #fff; font-size: 14px; font-weight: 500; cursor: pointer; color: #1a1a18; transition: background 0.15s, transform 0.1s; font-family: inherit; }
+.btn:hover { background: #f1efe8; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: #7f77dd; color: #fff; border-color: #7f77dd; }
+.btn-primary:hover { background: #534ab7; border-color: #534ab7; }
+.btn-outline { border-color: #e0ddd4; }
+.btn-teal { background: #1d9e75; color: #fff; border-color: #1d9e75; }
+.btn-teal:hover { background: #0f6e56; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.5rem; align-items: center; }
+.consent-item { display: flex; gap: 12px; padding: 0.75rem 0; border-bottom: 0.5px solid #f1efe8; align-items: flex-start; }
+.consent-item:last-child { border-bottom: none; }
+.consent-icon { width: 28px; height: 28px; border-radius: 50%; background: #eeedfe; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.consent-icon svg { width: 14px; height: 14px; stroke: #534ab7; fill: none; stroke-width: 2; }
+.consent-text { font-size: 13px; color: #444441; line-height: 1.6; }
+.consent-text strong { color: #1a1a18; font-weight: 500; }
+.form-group { margin-bottom: 1.25rem; }
+.form-label { font-size: 13px; font-weight: 500; color: #444441; margin-bottom: 6px; display: block; }
+.form-label span { color: #d85a30; margin-left: 2px; }
+.form-input { width: 100%; padding: 8px 12px; border: 0.5px solid #c8c6bc; border-radius: 8px; font-size: 14px; color: #1a1a18; background: #fff; font-family: inherit; }
+.form-input:focus { outline: none; border-color: #7f77dd; box-shadow: 0 0 0 3px #eeedfe; }
+select.form-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+textarea.form-input { min-height: 72px; resize: vertical; }
+.radio-opt { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 0.5px solid #e0ddd4; border-radius: 20px; cursor: pointer; font-size: 13px; color: #444441; transition: all 0.15s; user-select: none; }
+.radio-opt:hover { border-color: #afa9ec; background: #f9f8ff; }
+.radio-opt input { display: none; }
+.radio-opt.selected { background: #eeedfe; border-color: #7f77dd; color: #3c3489; font-weight: 500; }
+.radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.likert { display: flex; width: 100%; border: 0.5px solid #e0ddd4; border-radius: 8px; overflow: hidden; margin-top: 5px; }
+.likert-opt { flex: 1; padding: 7px 3px; text-align: center; font-size: 11px; color: #888780; cursor: pointer; border-right: 0.5px solid #e0ddd4; transition: all 0.15s; line-height: 1.3; user-select: none; }
+.likert-opt:last-child { border-right: none; }
+.likert-opt:hover { background: #f1efe8; }
+.likert-opt.selected { background: #eeedfe; color: #3c3489; font-weight: 500; }
+.likert-opt .opt-val { font-size: 14px; font-weight: 500; display: block; margin-bottom: 1px; }
+.section-tag { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.7px; text-transform: uppercase; color: #534ab7; background: #eeedfe; padding: 3px 8px; border-radius: 4px; margin-bottom: 0.75rem; }
+.section-divider { border: none; border-top: 0.5px solid #f1efe8; margin: 1.25rem 0; }
+.callout { border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; font-size: 13px; line-height: 1.6; margin-bottom: 1.25rem; }
+.callout-info { background: #eeedfe; border-left: 3px solid #7f77dd; color: #26215c; }
+.callout-amber { background: #faeeda; border-left: 3px solid #ba7517; color: #412402; }
+.page-header { margin-bottom: 1.75rem; }
+.page-header h1 { font-size: 22px; font-weight: 500; margin-bottom: 0.4rem; }
+.page-header p { font-size: 14px; color: #888780; line-height: 1.6; }
+.rating-block { padding: 0.875rem 0; border-bottom: 0.5px solid #f1efe8; }
+.rating-block:last-child { border-bottom: none; }
+.rating-q { font-size: 13px; font-weight: 500; color: #1a1a18; margin-bottom: 4px; }
+.rating-sub { font-size: 12px; color: #888780; margin-bottom: 7px; }
+.query-box { background: #f7f6f3; border: 0.5px dashed #b4b2a9; border-radius: 10px; padding: 1.25rem; text-align: center; }
+.query-label { font-size: 10px; font-weight: 500; color: #888780; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.5rem; }
+.query-img-ph { width: 120px; height: 120px; border-radius: 8px; background: #e0ddd4; margin: 0.5rem auto; display: flex; align-items: center; justify-content: center; }
+.query-img-ph svg { width: 28px; height: 28px; stroke: #888780; fill: none; stroke-width: 1.5; }
+.query-note { font-size: 12px; color: #888780; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; margin: 2px; }
+.chip-purple { background: #eeedfe; border: 0.5px solid #afa9ec; color: #3c3489; }
+.set-header { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+.set-badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+.set-badge-a { background: #eeedfe; color: #3c3489; }
+.set-badge-b { background: #e1f5ee; color: #085041; }
+.artwork-row { padding: 0.875rem 0; border-bottom: 0.5px solid #f1efe8; }
+.artwork-row:last-child { border-bottom: none; }
+.artwork-meta { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 0.75rem; }
+.artwork-thumb { width: 44px; height: 44px; background: #f1efe8; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.artwork-thumb svg { width: 20px; height: 20px; stroke: #b4b2a9; fill: none; stroke-width: 1.5; }
+.artwork-info { flex: 1; }
+.artwork-title { font-size: 13px; font-weight: 500; color: #1a1a18; }
+.artwork-sub { font-size: 11px; color: #888780; margin-top: 1px; }
+.crit-row { margin-bottom: 7px; }
+.crit-label { font-size: 12px; color: #444441; margin-bottom: 3px; }
+.crit-label em { color: #888780; font-style: normal; }
+.completion-icon { width: 60px; height: 60px; border-radius: 50%; background: #e1f5ee; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+.completion-icon svg { width: 26px; height: 26px; stroke: #1d9e75; fill: none; stroke-width: 2; }
+.metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 0.75rem; }
+.metric { background: #f7f6f3; border-radius: 8px; padding: 0.75rem 1rem; }
+.metric-val { font-size: 22px; font-weight: 500; color: #1a1a18; }
+.metric-label { font-size: 11px; color: #888780; margin-top: 2px; }
+
+.eval-img {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.eval-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+
+@media (max-width: 600px) {
+  .page { padding: 1rem; }
+  .likert-opt { font-size: 10px; padding: 6px 2px; }
+  .likert-opt .opt-val { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <div class="nav-logo">Art<span>Ref</span> &mdash; User Study</div>
+  <div class="nav-right">
+    <span class="nav-pid" id="nav-pid"></span>
+    <span class="nav-save" onclick="autosave()" title="Progress is auto-saved in your browser">💾 Saved</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 0: WELCOME ═══ -->
+<div class="page active" id="page-0">
+  <div style="padding-top:1rem;">
+    <div class="page-header">
+      <div class="section-tag">User study · Blinded evaluation</div>
+      <h1>Artist Recommendation System</h1>
+      <p>You will evaluate artwork recommendations from two systems given a query image. Takes approximately <strong>15–20 minutes</strong>. Your responses are saved automatically in your browser.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:1rem;">What you'll do in each round</div>
+      <div class="consent-item">
+        <div class="consent-icon"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></div>
+        <div class="consent-text"><strong>View a query image</strong> — each round is anchored by a single query artwork.</div>
+      </div>
+      <div class="consent-item">
+        <div class="consent-icon"><svg viewBox="0 0 16 16"><path d="M2 8l4 4 8-8"/></svg></div>
+        <div class="consent-text"><strong>Rate Set A &amp; Set B</strong> — two blinded sets of recommendations. You don't know which system produced which set. Rate each artwork on four dimensions using a 1–5 scale.</div>
+      </div>
+      <div class="consent-item">
+        <div class="consent-icon"><svg viewBox="0 0 16 16"><circle cx="8" cy="6" r="3"/><path d="M3 14c0-3 10-3 10 0"/></svg></div>
+        <div class="consent-text"><strong>State your preference</strong> — after rating both sets, indicate which felt more relevant overall for that query.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:0.75rem;">Informed consent</div>
+      <div class="callout callout-info">Your responses are stored locally in your browser and as a JSON file you download at the end. No server receives your data unless the study organiser collects your downloaded file. Your name is never recorded — only a random participant ID.</div>
+      <div class="consent-item"><div class="consent-text"><strong>Voluntary:</strong> You may stop at any time. Partial responses are still useful.</div></div>
+      <div class="consent-item"><div class="consent-text"><strong>Data use:</strong> Aggregated anonymised ratings will appear in a project evaluation report.</div></div>
+      <div style="margin-top:1.25rem; display:flex; align-items:center; gap:10px;">
+        <input type="checkbox" id="consent-check" style="width:16px;height:16px;accent-color:#7f77dd;cursor:pointer;">
+        <label for="consent-check" style="font-size:13px;color:#444441;cursor:pointer;">I have read this and agree to participate.</label>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startStudy()">Begin →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 1: BACKGROUND ═══ -->
+<div class="page" id="page-1">
+  <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+  <div class="page-header">
+    <div class="section-tag">Background</div>
+    <h1>About you</h1>
+    <p>Helps us control for art expertise when analysing results. About 2 minutes.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">Age range <span>*</span></label>
+      <select class="form-input" id="bg-age">
+        <option value="">Select…</option>
+        <option>Under 18</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55+</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Background / field <span>*</span></label>
+      <select class="form-input" id="bg-field">
+        <option value="">Select…</option>
+        <option>Student — arts / design / architecture</option>
+        <option>Student — other</option>
+        <option>Practising artist / illustrator / designer</option>
+        <option>Academic / researcher</option>
+        <option>Software / tech professional</option>
+        <option>Other creative professional</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <hr class="section-divider">
+    <div style="font-size:13px;font-weight:500;color:#444441;margin-bottom:1rem;">Art experience</div>
+    <div class="form-group">
+      <label class="form-label">How often do you visit galleries or art museums?</label>
+      <div class="radio-group" id="bg-museum">
+        <label class="radio-opt" onclick="sel(this,'bg-museum')"><input type="radio"> Rarely</label>
+        <label class="radio-opt" onclick="sel(this,'bg-museum')"><input type="radio"> A few times a year</label>
+        <label class="radio-opt" onclick="sel(this,'bg-museum')"><input type="radio"> Monthly</label>
+        <label class="radio-opt" onclick="sel(this,'bg-museum')"><input type="radio"> Weekly+</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Self-rated art knowledge</label>
+      <div class="radio-group" id="bg-knowledge">
+        <label class="radio-opt" onclick="sel(this,'bg-knowledge')"><input type="radio"> Novice</label>
+        <label class="radio-opt" onclick="sel(this,'bg-knowledge')"><input type="radio"> Intermediate</label>
+        <label class="radio-opt" onclick="sel(this,'bg-knowledge')"><input type="radio"> Advanced</label>
+        <label class="radio-opt" onclick="sel(this,'bg-knowledge')"><input type="radio"> Expert</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Have you used an art recommendation or discovery tool before?</label>
+      <div class="radio-group" id="bg-app">
+        <label class="radio-opt" onclick="sel(this,'bg-app')"><input type="radio"> No</label>
+        <label class="radio-opt" onclick="sel(this,'bg-app')"><input type="radio"> Once or twice</label>
+        <label class="radio-opt" onclick="sel(this,'bg-app')"><input type="radio"> Occasionally</label>
+        <label class="radio-opt" onclick="sel(this,'bg-app')"><input type="radio"> Regularly</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">When you evaluate visual art, what matters most to you? <span style="font-weight:400;color:#888780;">(select all that apply)</span></label>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;" id="bg-qualities">
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Color palette
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Brushwork & texture
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Composition
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Lighting & mood
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Line quality
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Shading style
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Subject matter
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Art movement / era
+        </label>
+
+        <label class="radio-opt checkbox-opt">
+          <input type="checkbox" onchange="toggleCheckbox(this)">
+          Artist reputation
+        </label>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="goPage(0)">← Back</button>
+    <button class="btn btn-primary" onclick="goPage(2)">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 2: INSTRUCTIONS ═══ -->
+<div class="page" id="page-2">
+  <div class="progress-bar"><div class="progress-fill" style="width:18%"></div></div>
+  <div class="page-header">
+    <div class="section-tag">Instructions</div>
+    <h1>How the evaluation works</h1>
+    <p>Read this carefully before you begin.</p>
+  </div>
+
+  <div class="card">
+    <div class="callout callout-info">A <strong>query image</strong> anchors each round. All recommendations were generated in response to this query image. You do not know which system produced Set A or Set B — the order is randomised.</div>
+
+    <div style="background:#f7f6f3;border-radius:8px;padding:0.875rem 1rem;border-left:3px solid #7f77dd;margin-bottom:1.25rem;">
+      <div style="font-size:13px;font-weight:500;margin-bottom:2px;color:#3c3489;">Set A &amp; Set B — style-based recommendations</div>
+      <div style="font-size:12px;color:#888780;line-height:1.6;">Each set shows artworks recommended by one system in response to the query image. Rate each artwork independently on the four dimensions below.</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:500;margin-bottom:0.75rem;">Four rating dimensions:</div>
+    <div style="display:grid;gap:6px;margin-bottom:1.25rem;">
+      <div style="font-size:12px;color:#444441;padding:6px 10px;background:#f7f6f3;border-radius:6px;"><strong>① Accuracy</strong> — The painting is similar to the query image</div>
+      <div style="font-size:12px;color:#444441;padding:6px 10px;background:#f7f6f3;border-radius:6px;"><strong>② Diversity</strong> — The paintings are diverse</div>
+      <div style="font-size:12px;color:#444441;padding:6px 10px;background:#f7f6f3;border-radius:6px;"><strong>③ Novelty</strong> — I discovered paintings I did not know before</div>
+      <div style="font-size:12px;color:#444441;padding:6px 10px;background:#f7f6f3;border-radius:6px;"><strong>④ Serendipity</strong> — I found surprisingly interesting paintings</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:500;margin-bottom:6px;">Rating scale:</div>
+    <div class="likert" style="pointer-events:none;">
+      <div class="likert-opt"><span class="opt-val">1</span>Not at all</div>
+      <div class="likert-opt"><span class="opt-val">2</span>Slightly</div>
+      <div class="likert-opt selected"><span class="opt-val">3</span>Moderately</div>
+      <div class="likert-opt"><span class="opt-val">4</span>Quite</div>
+      <div class="likert-opt"><span class="opt-val">5</span>Extremely</div>
+    </div>
+
+    <div class="callout callout-amber" style="margin-top:1.25rem;margin-bottom:0;">Rate each artwork independently. Judge on visual qualities — not whether you recognise the artist.</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="goPage(1)">← Back</button>
+    <button class="btn btn-primary" onclick="startEval()">Start evaluation →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 3: EVAL ROUNDS ═══ -->
+<div class="page" id="page-3">
+  <div class="progress-bar"><div class="progress-fill" id="eval-prog" style="width:20%"></div></div>
+  <div id="eval-content"></div>
+  <div class="btn-row" id="eval-btns">
+    <button class="btn btn-outline" onclick="prevRound()">← Back</button>
+    <button class="btn btn-primary" id="eval-next" onclick="nextRound()">Next round →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 4: OVERALL ═══ -->
+<div class="page" id="page-4">
+  <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+  <div class="page-header">
+    <div class="section-tag">Overall evaluation</div>
+    <h1>Across all rounds</h1>
+    <p>Thinking about all the recommendations you just saw.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-tag">Set A vs Set B</div>
+    <div class="rating-block">
+      <div class="rating-q">Overall, which set (A or B) had more visually relevant recommendations?</div>
+      <div class="radio-group" id="ov-ab-rel">
+        <label class="radio-opt" onclick="sel(this,'ov-ab-rel')"><input type="radio"> Clearly Set A</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-rel')"><input type="radio"> Somewhat Set A</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-rel')"><input type="radio"> About the same</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-rel')"><input type="radio"> Somewhat Set B</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-rel')"><input type="radio"> Clearly Set B</label>
+      </div>
+    </div>
+    <div class="rating-block">
+      <div class="rating-q">Which set felt more stylistically coherent across its results?</div>
+      <div class="radio-group" id="ov-ab-coh">
+        <label class="radio-opt" onclick="sel(this,'ov-ab-coh')"><input type="radio"> Clearly Set A</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-coh')"><input type="radio"> Somewhat Set A</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-coh')"><input type="radio"> About the same</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-coh')"><input type="radio"> Somewhat Set B</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-coh')"><input type="radio"> Clearly Set B</label>
+      </div>
+    </div>
+    <div class="rating-block">
+      <div class="rating-q">Which set felt more creatively inspiring overall?</div>
+      <div class="radio-group" id="ov-ab-insp">
+        <label class="radio-opt" onclick="sel(this,'ov-ab-insp')"><input type="radio"> Clearly Set A</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-insp')"><input type="radio"> Somewhat Set A</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-insp')"><input type="radio"> About the same</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-insp')"><input type="radio"> Somewhat Set B</label>
+        <label class="radio-opt" onclick="sel(this,'ov-ab-insp')"><input type="radio"> Clearly Set B</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-tag">Overall impressions</div>
+    <div class="rating-block">
+      <div class="rating-q">The recommendations overall were <strong>diverse</strong> — not repetitive or all the same artist.</div>
+      <div class="likert" id="ov-diverse">
+        <div class="likert-opt" onclick="selL(this,'ov-diverse')"><span class="opt-val">1</span>Strongly disagree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-diverse')"><span class="opt-val">2</span>Disagree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-diverse')"><span class="opt-val">3</span>Neutral</div>
+        <div class="likert-opt" onclick="selL(this,'ov-diverse')"><span class="opt-val">4</span>Agree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-diverse')"><span class="opt-val">5</span>Strongly agree</div>
+      </div>
+    </div>
+    <div class="rating-block">
+      <div class="rating-q">Some results felt <strong>random or clearly unrelated</strong> to the query.</div>
+      <div class="likert" id="ov-random">
+        <div class="likert-opt" onclick="selL(this,'ov-random')"><span class="opt-val">1</span>Strongly disagree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-random')"><span class="opt-val">2</span>Disagree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-random')"><span class="opt-val">3</span>Neutral</div>
+        <div class="likert-opt" onclick="selL(this,'ov-random')"><span class="opt-val">4</span>Agree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-random')"><span class="opt-val">5</span>Strongly agree</div>
+      </div>
+    </div>
+    <div class="rating-block">
+      <div class="rating-q">I discovered at least one artwork or artist I would look up later.</div>
+      <div class="likert" id="ov-discovery">
+        <div class="likert-opt" onclick="selL(this,'ov-discovery')"><span class="opt-val">1</span>Strongly disagree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-discovery')"><span class="opt-val">2</span>Disagree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-discovery')"><span class="opt-val">3</span>Neutral</div>
+        <div class="likert-opt" onclick="selL(this,'ov-discovery')"><span class="opt-val">4</span>Agree</div>
+        <div class="likert-opt" onclick="selL(this,'ov-discovery')"><span class="opt-val">5</span>Strongly agree</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="goPage(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goPage(5)">Continue →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 5: OPEN FEEDBACK ═══ -->
+<div class="page" id="page-5">
+  <div class="progress-bar"><div class="progress-fill" style="width:93%"></div></div>
+  <div class="page-header">
+    <div class="section-tag">Open feedback</div>
+    <h1>Your thoughts</h1>
+    <p>All fields optional but very helpful for qualitative analysis.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label">What visual criteria did you rely on most when judging recommendations?</label>
+      <textarea class="form-input" id="op-criteria" placeholder="e.g. 'I focused mainly on color palette and mood, less on subject matter…'"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Were any results clearly wrong or confusing? Describe an example.</label>
+      <textarea class="form-input" id="op-wrong" placeholder="e.g. 'Round 2, Set B artwork 3 had no visual connection to the query at all…'"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">What would an ideal art recommendation system for creative professionals look like?</label>
+      <textarea class="form-input" id="op-ideal" placeholder="e.g. 'Showing which specific dimension matched (e.g. "same brushwork") would really help…'"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Any other comments?</label>
+      <textarea class="form-input" id="op-other"></textarea>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="goPage(4)">← Back</button>
+    <button class="btn btn-teal" onclick="submitStudy()">Submit &amp; download responses →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 6: DONE ═══ -->
+<div class="page" id="page-6">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <div style="text-align:center;padding:2rem 0;">
+    <div class="completion-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <div style="font-size:22px;font-weight:500;margin-bottom:0.5rem;">Responses submitted — thank you!</div>
+    <p style="font-size:14px;color:#888780;max-width:420px;margin:0 auto 2rem;line-height:1.7;">Your JSON file has been downloaded. Please send it to the study organiser. Your participant ID is shown below so they can match your file.</p>
+
+    <div class="card" style="text-align:left;max-width:520px;margin:0 auto 1.5rem;">
+      <div class="section-tag">Study debrief</div>
+      <p style="font-size:13px;color:#444441;line-height:1.7;margin-top:0.75rem;">You were evaluating two systems. <strong>Set A</strong> was one system's recommendations and <strong>Set B</strong> was the other's — shown in randomised order so you couldn't tell which was which. Your ratings help quantify whether the new visual-dimension system improves recommendation quality for creative users.</p>
+    </div>
+
+    <div class="card" style="text-align:left;max-width:520px;margin:0 auto 1.5rem;">
+      <div class="section-tag">Your participant summary</div>
+      <div class="metric-row" id="summary-metrics"></div>
+      <div style="margin-top:1rem;font-size:12px;color:#888780;font-family:monospace;" id="summary-pid"></div>
+    </div>
+
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn btn-outline" onclick="reDownload()">Re-download JSON</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CONFIG — fill these with your actual data before distributing ─────────────
+// Each round: query info + artworks for Set A and Set B
+// setA = baseline recommendations, setB = your system's recommendations (order randomised at display time)
+const ROUNDS = [
+  {
+    id: "round_1",
+    query: {
+      label: "Query Image 1",
+      image: "images/queries/q1.jpg",
+      note: "Replace with actual artwork title",
+      tags: ["Impressionism"]
+    },
+    setA: makeItems("A", 1, 5),
+    setB: makeItems("B", 1, 5)
+  },
+
+  {
+    id: "round_2",
+    query: {
+      label: "Query Image 2",
+      image: "images/queries/q2.jpg",
+      note: "Replace with actual artwork title",
+      tags: ["Post-Impressionism"]
+    },
+    setA: makeItems("A", 2, 5),
+    setB: makeItems("B", 2, 5)
+  },
+
+  {
+    id: "round_3",
+    query: {
+      label: "Query Image 3",
+      image: "images/queries/q3.jpg",
+      note: "Replace with actual artwork title",
+      tags: ["Expressionism"]
+    },
+    setA: makeItems("A", 3, 5),
+    setB: makeItems("B", 3, 5)
+  }
+];
+
+function makeItems(set, round, n) {
+  return Array.from({ length: n }, (_, i) => ({
+    title: `Artwork ${i + 1}`,
+    sub: `Recommendation ${i + 1}`,
+    image: `images/set${set}/r${round}_${i + 1}.jpg`
+  }));
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
+// The four evaluation metrics from the study protocol
+const CRITS = [
+  { id: "accuracy",    label: "Accuracy",    em: "The painting is similar to the query image" },
+  { id: "diversity",   label: "Diversity",   em: "The paintings are diverse" },
+  { id: "novelty",     label: "Novelty",     em: "I discovered paintings I did not know before" },
+  { id: "serendipity", label: "Serendipity", em: "I found surprisingly interesting paintings" }
+];
+
+let pid = "P" + Math.random().toString(36).substr(2,8).toUpperCase();
+let resp = { pid, startTime: new Date().toISOString(), rounds: {} };
+let curRound = 0;
+let lastJSON = null;
+
+// Per-round randomisation: decide once whether A/B are swapped for each round
+const SWAP = ROUNDS.map(() => Math.random() < 0.5);
+
+document.getElementById("nav-pid").textContent = pid;
+
+function goPage(n) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-" + n).classList.add("active");
+  window.scrollTo(0,0);
+  autosave();
+}
+
+function sel(el, gid) {
+  document.querySelectorAll("#" + gid + " .radio-opt").forEach(o => o.classList.remove("selected"));
+  el.classList.add("selected");
+}
+function selL(el, gid) {
+  document.querySelectorAll("#" + gid + " .likert-opt").forEach(o => o.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+function toggleCheckbox(input) {
+  const label = input.parentElement;
+
+  if (input.checked) {
+    label.classList.add("selected");
+  } else {
+    label.classList.remove("selected");
+  }
+}
+
+function startStudy() {
+  if (!document.getElementById("consent-check").checked) { alert("Please tick the consent box to continue."); return; }
+  goPage(1);
+}
+
+function startEval() { renderRound(curRound); goPage(3); }
+
+// ─── ROUND RENDERER ──────────────────────────────────────────────────────────
+function renderRound(idx) {
+  const r = ROUNDS[idx];
+  const pct = 20 + (idx / ROUNDS.length) * 60;
+  document.getElementById("eval-prog").style.width = pct + "%";
+  const isLast = idx === ROUNDS.length - 1;
+  document.getElementById("eval-next").textContent = isLast ? "Finish evaluation →" : "Next round →";
+
+  // Determine display order (may be swapped)
+  const swapped = SWAP[idx];
+  const firstSet  = swapped ? "B" : "A";
+  const secondSet = swapped ? "A" : "B";
+  const firstItems  = swapped ? r.setB : r.setA;
+  const secondItems = swapped ? r.setA : r.setB;
+
+  let h = `
+    <div class="page-header">
+      <div class="section-tag">Round ${idx+1} of ${ROUNDS.length}</div>
+      <h1>Evaluate recommendations</h1>
+      <p>View all paintings in each set, then answer the four questions for that set at the bottom.</p>
+    </div>
+    <div class="card">
+      <div class="query-box">
+        <div class="query-label">Query image — round ${idx+1}</div>
+        <img
+          class="eval-img"
+          src="${r.query.image}"
+          alt="Query artwork"
+          style="
+            width:240px;
+            height:240px;
+            object-fit:cover;
+            border-radius:12px;
+            margin:0.75rem auto;
+            border:1px solid #ddd;
+            display:block;
+            box-shadow:0 2px 10px rgba(0,0,0,0.08);
+          "
+        >
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px;">${r.query.label}</div>
+        <div class="query-note">${r.query.note}</div>
+        <div style="margin-top:8px;">${r.query.tags.map(t=>`<span class="chip chip-purple">${t}</span>`).join("")}</div>
+      </div>
+    </div>`;
+
+  h += renderSetCard("A", firstSet, firstItems, idx);
+  h += renderSetCard("B", secondSet, secondItems, idx);
+
+  // Per-round preference
+  h += `<div class="card">
+    <div class="section-tag">Round ${idx+1} — preference</div>
+    <div class="rating-block">
+      <div class="rating-q">For this query, which set had more relevant recommendations overall?</div>
+      <div class="radio-group" id="r${idx}-pref-ab">
+        <label class="radio-opt" onclick="sel(this,'r${idx}-pref-ab')"><input type="radio"> Clearly Set A</label>
+        <label class="radio-opt" onclick="sel(this,'r${idx}-pref-ab')"><input type="radio"> Somewhat Set A</label>
+        <label class="radio-opt" onclick="sel(this,'r${idx}-pref-ab')"><input type="radio"> About the same</label>
+        <label class="radio-opt" onclick="sel(this,'r${idx}-pref-ab')"><input type="radio"> Somewhat Set B</label>
+        <label class="radio-opt" onclick="sel(this,'r${idx}-pref-ab')"><input type="radio"> Clearly Set B</label>
+      </div>
+    </div>
+    <div class="rating-block">
+      <div class="rating-q">Comment on this round (optional)</div>
+      <textarea class="form-input" id="r${idx}-comment" style="min-height:56px;" placeholder="Anything notable about this query's results…"></textarea>
+    </div>
+  </div>`;
+
+  document.getElementById("eval-content").innerHTML = h;
+}
+
+function renderSetCard(displayLabel, originalSet, items, idx) {
+  const badgeClass = displayLabel === "A" ? "set-badge-a" : "set-badge-b";
+
+  // ── Images card ──
+  let h = `<div class="card">
+    <div class="set-header">
+      <span class="set-badge ${badgeClass}">Set ${displayLabel}</span>
+      <span style="font-size:12px;color:#888780;">Style-based recommendations</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:0.5rem;">`;
+  items.forEach((item, i) => {
+    h += `<div style="text-align:center;">
+      <img
+        class="eval-img"
+        src="${item.image}"
+        alt="${item.title}"
+        style="
+          width:100%;
+          aspect-ratio:1;
+          object-fit:cover;
+          border-radius:10px;
+          border:0.5px solid #e0ddd4;
+          margin-bottom:6px;
+          box-shadow:0 1px 6px rgba(0,0,0,0.06);
+        "
+      >
+      <div style="font-size:11px;font-weight:500;color:#1a1a18;">${item.title}</div>
+      <div style="font-size:10px;color:#888780;">${item.sub}</div>
+    </div>`;
+  });
+  h += `</div></div>`;
+
+  // ── Questions card (once per set) ──
+  const sq = `r${idx}-${displayLabel}-q`;
+  h += `<div class="card">
+    <div style="font-size:11px;font-weight:500;letter-spacing:0.6px;text-transform:uppercase;color:#534ab7;margin-bottom:1rem;">
+      Rate Set ${displayLabel} as a whole
+    </div>`;
+  CRITS.forEach(c => {
+    h += `<div class="rating-block">
+      <div class="rating-q">${c.label}</div>
+      <div class="rating-sub">${c.em}</div>
+      <div class="likert" id="${sq}-${c.id}">
+        <div class="likert-opt" onclick="selL(this,'${sq}-${c.id}')"><span class="opt-val">1</span>Strongly disagree</div>
+        <div class="likert-opt" onclick="selL(this,'${sq}-${c.id}')"><span class="opt-val">2</span>Disagree</div>
+        <div class="likert-opt" onclick="selL(this,'${sq}-${c.id}')"><span class="opt-val">3</span>Neutral</div>
+        <div class="likert-opt" onclick="selL(this,'${sq}-${c.id}')"><span class="opt-val">4</span>Agree</div>
+        <div class="likert-opt" onclick="selL(this,'${sq}-${c.id}')"><span class="opt-val">5</span>Strongly agree</div>
+      </div>
+    </div>`;
+  });
+  h += `</div>`;
+  return h;
+}
+function collectRound(idx) {
+  const data = { setA_ratings:{}, setB_ratings:{}, swapped: SWAP[idx] };
+
+  ["A","B"].forEach(displayLabel => {
+    const originalSet = SWAP[idx] ? (displayLabel === "A" ? "B" : "A") : displayLabel;
+    const sq = `r${idx}-${displayLabel}-q`;
+    const ratings = {};
+    CRITS.forEach(c => {
+      const s = document.querySelector(`#${sq}-${c.id} .likert-opt.selected`);
+      ratings[c.id] = s ? +s.querySelector(".opt-val").textContent : null;
+    });
+    data["set"+originalSet+"_ratings"] = { displayedAs: displayLabel, ...ratings };
+  });
+
+  const prefEl = document.querySelector(`#r${idx}-pref-ab .radio-opt.selected`);
+  data.pref_display = prefEl ? prefEl.textContent.trim() : null;
+  // Translate display preference to original set
+  if (data.pref_display) {
+    const prefA = data.pref_display.includes("Set A");
+    const prefB = data.pref_display.includes("Set B");
+    if (prefA) data.pref_original = SWAP[idx] ? "Prefers original Set B" : "Prefers original Set A";
+    else if (prefB) data.pref_original = SWAP[idx] ? "Prefers original Set A" : "Prefers original Set B";
+    else data.pref_original = data.pref_display;
+  }
+  data.comment = document.getElementById(`r${idx}-comment`)?.value || "";
+  return data;
+}
+
+function nextRound() {
+
+  // Validate ONLY current round questions
+  const currentLikerts = document.querySelectorAll(
+    '#eval-content .likert'
+  );
+
+  let missing = false;
+
+  currentLikerts.forEach(group => {
+    if (!group.querySelector(".selected")) {
+      missing = true;
+    }
+  });
+
+  if (missing) {
+    alert("Please answer all rating questions before continuing.");
+    return;
+  }
+
+  resp.rounds[ROUNDS[curRound].id] = collectRound(curRound);
+
+  autosave();
+
+  curRound++;
+
+  if (curRound >= ROUNDS.length) {
+    goPage(4);
+  } else {
+    renderRound(curRound);
+    window.scrollTo(0,0);
+  }
+}
+
+function prevRound() {
+  if (curRound === 0) { goPage(2); return; }
+  curRound--;
+  renderRound(curRound);
+  window.scrollTo(0,0);
+}
+
+function collectOverall() {
+  const radio = id => { const s = document.querySelector(`#${id} .radio-opt.selected`); return s ? s.textContent.trim() : null; };
+  const likert = id => { const s = document.querySelector(`#${id} .likert-opt.selected`); return s ? +s.querySelector(".opt-val").textContent : null; };
+  return {
+    ab_relevance:  radio("ov-ab-rel"),
+    ab_coherence:  radio("ov-ab-coh"),
+    ab_inspiring:  radio("ov-ab-insp"),
+    overall_diversity: likert("ov-diverse"),
+    overall_random:    likert("ov-random"),
+    overall_discovery: likert("ov-discovery")
+  };
+}
+
+function collectBackground() {
+  const radio = id => { const s = document.querySelector(`#${id} .radio-opt.selected`); return s ? s.textContent.trim() : null; };
+  const qualities = [...document.querySelectorAll("#bg-qualities .radio-opt.selected")].map(e => e.textContent.trim());
+  return {
+    age: document.getElementById("bg-age").value,
+    field: document.getElementById("bg-field").value,
+    museum_freq:    radio("bg-museum"),
+    art_knowledge:  radio("bg-knowledge"),
+    prior_app:      radio("bg-app"),
+    visual_priorities: qualities
+  };
+}
+
+function collectOpen() {
+  return {
+    criteria:      document.getElementById("op-criteria").value,
+    wrong_results: document.getElementById("op-wrong").value,
+    ideal_system:  document.getElementById("op-ideal").value,
+    other:         document.getElementById("op-other").value
+  };
+}
+
+function submitStudy() {
+  resp.background   = collectBackground();
+  resp.overall      = collectOverall();
+  resp.openFeedback = collectOpen();
+  resp.submitTime   = new Date().toISOString();
+
+  // Build summary metrics
+  let totalRatings = 0, filledRatings = 0;
+  Object.values(resp.rounds).forEach(rd => {
+    ["setA_ratings","setB_ratings"].forEach(s => {
+      if (rd[s]) CRITS.forEach(c => { totalRatings++; if (rd[s][c.id] != null) filledRatings++; });
+    });
+  });
+
+  document.getElementById("summary-metrics").innerHTML = `
+    <div class="metric"><div class="metric-val">${ROUNDS.length}</div><div class="metric-label">Rounds completed</div></div>
+    <div class="metric"><div class="metric-val">${filledRatings}</div><div class="metric-label">Ratings submitted</div></div>
+    <div class="metric"><div class="metric-val">${resp.pid}</div><div class="metric-label">Participant ID</div></div>
+  `;
+  document.getElementById("summary-pid").textContent = `File: artref_study_${resp.pid}.json`;
+
+  lastJSON = JSON.stringify(resp, null, 2);
+  downloadJSON(lastJSON, `artref_study_${resp.pid}.json`);
+  autosave();
+  goPage(6);
+}
+
+function reDownload() {
+  if (lastJSON) downloadJSON(lastJSON, `artref_study_${resp.pid}.json`);
+}
+
+function downloadJSON(data, filename) {
+  const blob = new Blob([data], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function autosave() {
+  try {
+    localStorage.setItem("artref_study_autosave", JSON.stringify({ pid, partial: resp }));
+  } catch(e) {}
+}
+
+// Restore if participant refreshed accidentally
+try {
+  const saved = localStorage.getItem("artref_study_autosave");
+  if (saved) {
+    const snap = JSON.parse(saved);
+    if (snap.pid && snap.pid === pid) { resp = snap.partial; }
+  }
+} catch(e) {}
+
+renderRound(0);
+</script>
+</body>
+</html>

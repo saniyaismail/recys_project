@@ -1,0 +1,93 @@
+{
+  "pid": "P1011",
+  "startTime": "2026-05-10T10:00:00Z",
+  "rounds": {
+    "round_1": {
+      "swapped": false,
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 4,
+        "diversity": 4,
+        "novelty": 3,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 3,
+        "novelty": 3,
+        "serendipity": 3
+      },
+      "pref_display": "Clearly Set A",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    },
+    "round_2": {
+      "swapped": true,
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 5,
+        "diversity": 3,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 3,
+        "novelty": 3,
+        "serendipity": 4
+      },
+      "pref_display": "About the same",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    },
+    "round_3": {
+      "swapped": true,
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 4,
+        "diversity": 4,
+        "novelty": 4,
+        "serendipity": 5
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 3,
+        "novelty": 3,
+        "serendipity": 3
+      },
+      "pref_display": "About the same",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    }
+  },
+  "background": {
+    "age": "25\u201334",
+    "field": "Student \u2014 arts / design / architecture",
+    "museum_freq": "A few times a year",
+    "art_knowledge": "Advanced",
+    "prior_app": "Regularly",
+    "visual_priorities": [
+      "Lighting & mood",
+      "Brushwork & texture",
+      "Composition"
+    ]
+  },
+  "overall": {
+    "ab_relevance": "Clearly Set A",
+    "ab_coherence": "Somewhat Set A",
+    "ab_inspiring": "Clearly Set A",
+    "overall_diversity": 4,
+    "overall_random": 3,
+    "overall_discovery": 4
+  },
+  "openFeedback": {
+    "criteria": "I focused mostly on color palette and composition.",
+    "wrong_results": "",
+    "ideal_system": "A system that explains recommendation reasoning.",
+    "other": ""
+  },
+  "submitTime": "2026-05-10T10:20:00Z"
+}

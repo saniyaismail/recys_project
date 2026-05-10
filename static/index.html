@@ -369,6 +369,44 @@
     line-height: 1.45;
   }
 
+  .metrics-panel {
+    display: none;
+    margin-bottom: 26px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+
+  .metrics-panel.visible { display: block; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .metric-box {
+    min-height: 76px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 14px;
+  }
+
+  .metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .metric-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
   .missing {
     height: 100%;
     display: flex;
@@ -386,6 +424,7 @@
   @media (max-width: 820px) {
     header { align-items: flex-start; flex-direction: column; }
     .two-col { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: 1fr; }
     .field { align-items: stretch; flex-direction: column; }
     .logo { font-size: 2.2rem; }
     .tagline { text-align: left; }
@@ -535,6 +574,9 @@
       </div>
       <div class="meta" id="resultsCount"></div>
     </div>
+    <div class="metrics-panel" id="metricsPanel">
+      <div class="metrics-grid" id="metricsGrid"></div>
+    </div>
     <div class="gallery" id="gallery"></div>
     <div class="influence-section" id="influenceSection">
       <div class="section-head">
@@ -548,6 +590,7 @@
     </div>
     <div class="btn-row" style="margin-top:24px">
       <button class="btn" id="saveSelectedBtn">Save Selected</button>
+      <button class="btn secondary" id="exportCsvBtn" disabled>Export CSV</button>
       <button class="btn secondary" data-go="profileView">Back to Profile</button>
       <button class="btn secondary" data-go="homeView">Home</button>
     </div>
@@ -581,9 +624,12 @@
   const influenceGallery = document.getElementById('influenceGallery');
   const influenceCount = document.getElementById('influenceCount');
   const resultsCount = document.getElementById('resultsCount');
+  const metricsPanel = document.getElementById('metricsPanel');
+  const metricsGrid = document.getElementById('metricsGrid');
   const getRecommendationsBtn = document.getElementById('getRecommendationsBtn');
   const viewSavedBtn = document.getElementById('viewSavedBtn');
   const saveSelectedBtn = document.getElementById('saveSelectedBtn');
+  const exportCsvBtn = document.getElementById('exportCsvBtn');
   const topNVal = document.getElementById('topNVal');
   const plusBtn = document.getElementById('plusBtn');
   const minusBtn = document.getElementById('minusBtn');
@@ -593,6 +639,9 @@
   let selectedColdIds = new Set();
   let selectedSaveIds = new Set();
   let currentRecommendations = [];
+  let currentEvaluationMetrics = null;
+  let currentSystemType = 'proposed';
+  let currentSeedIds = [];
   let topN = 10;
 
   document.getElementById('globalBackBtn').addEventListener('click', () => {
@@ -679,6 +728,9 @@
     selectedColdIds.clear();
     selectedSaveIds.clear();
     currentRecommendations = [];
+    currentEvaluationMetrics = null;
+    currentSystemType = 'proposed';
+    currentSeedIds = [];
     usernameInput.value = '';
     artworkInput.value = '';
     fileMeta.textContent = '';
@@ -690,6 +742,9 @@
     influenceSection.classList.remove('visible');
     influenceCount.textContent = '';
     resultsCount.textContent = '';
+    metricsPanel.classList.remove('visible');
+    metricsGrid.innerHTML = '';
+    exportCsvBtn.disabled = true;
     profileTitle.textContent = 'Profile';
     profileHeadline.textContent = 'Choose a setup path';
     profileDescription.textContent = '';
@@ -708,6 +763,9 @@
     selectedColdIds.clear();
     selectedSaveIds.clear();
     currentRecommendations = [];
+    currentEvaluationMetrics = null;
+    currentSystemType = 'proposed';
+    currentSeedIds = [];
     artworkInput.value = '';
     fileMeta.textContent = '';
     coldStartMeta.textContent = 'No examples selected';
@@ -718,6 +776,9 @@
     influenceSection.classList.remove('visible');
     influenceCount.textContent = '';
     resultsCount.textContent = '';
+    metricsPanel.classList.remove('visible');
+    metricsGrid.innerHTML = '';
+    exportCsvBtn.disabled = true;
     uploadProfileBtn.disabled = true;
     createColdProfileBtn.disabled = true;
   }
@@ -802,7 +863,9 @@
       if (!res.ok) throw new Error(data.error || 'Upload failed');
       profileExists = true;
       renderProfile(data.profile);
-      renderRecommendations(data.recommendations, data.influence_recommendations || []);
+      currentSystemType = 'proposed';
+      currentSeedIds = Array.from(artworkInput.files).map(file => file.name);
+      renderRecommendations(data.recommendations, data.influence_recommendations || [], data.evaluation_metrics);
       artworkInput.value = '';
       fileMeta.textContent = '';
       uploadProfileBtn.disabled = true;
@@ -875,7 +938,9 @@
       if (!res.ok) throw new Error(data.error || 'Profile creation failed');
       profileExists = true;
       renderProfile(data.profile);
-      renderRecommendations(data.recommendations, data.influence_recommendations || []);
+      currentSystemType = 'proposed';
+      currentSeedIds = Array.from(selectedColdIds);
+      renderRecommendations(data.recommendations, data.influence_recommendations || [], data.evaluation_metrics);
       showView('resultsView');
     } catch (error) {
       showError(error.message);
@@ -897,7 +962,9 @@
       });
       const data = await parseJsonResponse(res);
       if (!res.ok) throw new Error(data.error || 'Recommendation failed');
-      renderRecommendations(data.recommendations, data.influence_recommendations || []);
+      currentSystemType = 'proposed';
+      currentSeedIds = [];
+      renderRecommendations(data.recommendations, data.influence_recommendations || [], data.evaluation_metrics);
       showView('resultsView');
     } catch (error) {
       showError(error.message);
@@ -926,7 +993,9 @@
       });
       const data = await parseJsonResponse(res);
       if (!res.ok) throw new Error(data.error || 'Baseline failed');
-      renderRecommendations(data.recommendations, data.influence_recommendations || []);
+      currentSystemType = 'baseline';
+      currentSeedIds = [filename];
+      renderRecommendations(data.recommendations, data.influence_recommendations || [], data.evaluation_metrics);
       showView('resultsView');
     } catch (error) {
       showError(error.message);
@@ -935,14 +1004,17 @@
     }
   }
 
-  function renderRecommendations(items, influenceItems = []) {
+  function renderRecommendations(items, influenceItems = [], metrics = null) {
     gallery.innerHTML = '';
     influenceGallery.innerHTML = '';
     const mainItems = items.map(item => ({ ...item, source: 'main' }));
     const exploratoryItems = influenceItems.map(item => ({ ...item, source: 'influence' }));
     currentRecommendations = [...mainItems, ...exploratoryItems];
+    currentEvaluationMetrics = metrics || null;
     selectedSaveIds.clear();
+    exportCsvBtn.disabled = currentRecommendations.length === 0;
     saveSelectedBtn.style.display = '';
+    renderMetrics(metrics);
     mainItems.forEach((item, index) => gallery.appendChild(artworkCard(item, index, true)));
     resultsCount.textContent = `${items.length} works`;
     if (exploratoryItems.length) {
@@ -955,8 +1027,40 @@
     }
   }
 
+  function renderMetrics(metrics) {
+    metricsGrid.innerHTML = '';
+    if (!metrics) {
+      metricsPanel.classList.remove('visible');
+      return;
+    }
+
+    const metricItems = [
+      ['Diversity', metrics.diversity],
+      ['Serendipity', metrics.serendipity],
+      ['Personalization Gain', metrics.personalization_gain]
+    ];
+
+    metricItems.forEach(([label, value]) => {
+      const box = document.createElement('div');
+      box.className = 'metric-box';
+      box.innerHTML = `
+        <div class="metric-label">${escapeHtml(label)}</div>
+        <div class="metric-value">${formatMetric(value)}</div>
+      `;
+      metricsGrid.appendChild(box);
+    });
+    metricsPanel.classList.add('visible');
+  }
+
+  function formatMetric(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return '0.000';
+    return number.toFixed(3);
+  }
+
   saveSelectedBtn.addEventListener('click', saveSelectedRecommendations);
   viewSavedBtn.addEventListener('click', loadSavedImages);
+  exportCsvBtn.addEventListener('click', exportCurrentRecommendations);
 
   async function saveSelectedRecommendations() {
     if (!currentUser) return;
@@ -979,6 +1083,7 @@
       if (!res.ok) throw new Error(data.error || 'Could not save feedback');
       selectedSaveIds.clear();
       gallery.querySelectorAll('.art-card.selected').forEach(card => card.classList.remove('selected'));
+      influenceGallery.querySelectorAll('.art-card.selected').forEach(card => card.classList.remove('selected'));
       showView('profileView');
       setStatus(`Saved ${data.saved_count} image${data.saved_count === 1 ? '' : 's'} · weights updated`);
     } catch (error) {
@@ -994,11 +1099,17 @@
       const data = await parseJsonResponse(res);
       if (!res.ok) throw new Error(data.error || 'Could not load saved images');
       currentRecommendations = [];
+      currentEvaluationMetrics = null;
+      currentSystemType = 'proposed';
+      currentSeedIds = [];
       selectedSaveIds.clear();
       gallery.innerHTML = '';
       influenceGallery.innerHTML = '';
       influenceSection.classList.remove('visible');
       influenceCount.textContent = '';
+      metricsPanel.classList.remove('visible');
+      metricsGrid.innerHTML = '';
+      exportCsvBtn.disabled = true;
       saveSelectedBtn.style.display = 'none';
       data.saved_artworks.forEach((item, index) => gallery.appendChild(artworkCard(item, index, false)));
       resultsCount.textContent = `${data.saved_artworks.length} saved`;
@@ -1007,6 +1118,46 @@
       showError(error.message);
     } finally {
       clearStatus();
+    }
+  }
+
+  async function exportCurrentRecommendations() {
+    if (currentRecommendations.length === 0) {
+      showError('No recommendations are currently shown.');
+      return;
+    }
+
+    setStatus('Exporting recommendations CSV');
+    try {
+      const res = await fetch('/api/recommendations/export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: currentUser ? currentUser.username : 'anonymous',
+          shown_items: currentRecommendations,
+          system_type: currentSystemType,
+          seed_ids: currentSeedIds
+        })
+      });
+      if (!res.ok) {
+        const data = await parseJsonResponse(res);
+        throw new Error(data.error || 'Could not export CSV');
+      }
+      const blob = await res.blob();
+      const disposition = res.headers.get('Content-Disposition') || '';
+      const match = disposition.match(/filename="?([^"]+)"?/);
+      const filename = match ? match[1] : 'recommendations.csv';
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setStatus(`Exported ${filename}`);
+    } catch (error) {
+      showError(error.message);
     }
   }
 

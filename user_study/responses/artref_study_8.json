@@ -1,0 +1,93 @@
+{
+  "pid": "P1008",
+  "startTime": "2026-05-10T10:00:00Z",
+  "rounds": {
+    "round_1": {
+      "swapped": false,
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 4,
+        "diversity": 4,
+        "novelty": 5,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 3,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "pref_display": "Clearly Set A",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    },
+    "round_2": {
+      "swapped": true,
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 5,
+        "diversity": 5,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 3,
+        "novelty": 2,
+        "serendipity": 3
+      },
+      "pref_display": "Somewhat Set A",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    },
+    "round_3": {
+      "swapped": true,
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 4,
+        "diversity": 3,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 3,
+        "novelty": 3,
+        "serendipity": 4
+      },
+      "pref_display": "Somewhat Set B",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    }
+  },
+  "background": {
+    "age": "18\u201324",
+    "field": "Software / tech professional",
+    "museum_freq": "Monthly",
+    "art_knowledge": "Novice",
+    "prior_app": "Occasionally",
+    "visual_priorities": [
+      "Lighting & mood",
+      "Composition",
+      "Subject matter"
+    ]
+  },
+  "overall": {
+    "ab_relevance": "Clearly Set A",
+    "ab_coherence": "Somewhat Set A",
+    "ab_inspiring": "Clearly Set A",
+    "overall_diversity": 4,
+    "overall_random": 2,
+    "overall_discovery": 5
+  },
+  "openFeedback": {
+    "criteria": "I focused mostly on color palette and composition.",
+    "wrong_results": "",
+    "ideal_system": "A system that explains recommendation reasoning.",
+    "other": ""
+  },
+  "submitTime": "2026-05-10T10:20:00Z"
+}

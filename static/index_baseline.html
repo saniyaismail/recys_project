@@ -701,6 +701,10 @@
       <h2>Recommended Works</h2>
       <span class="results-count" id="resultsCount"></span>
     </div>
+    <button class="btn-primary" id="exportCsvBtn" disabled>
+      <span class="btn-shimmer"></span>
+      Export CSV
+    </button>
     <div class="gallery" id="gallery"></div>
   </div>
 
@@ -739,8 +743,10 @@
   const gallery     = document.getElementById('gallery');
   const resultsCount = document.getElementById('resultsCount');
   const baselineBackBtn = document.getElementById('baselineBackBtn');
+  const exportCsvBtn = document.getElementById('exportCsvBtn');
 
   let selectedFilename = null;
+  let currentRecommendations = [];
 
   baselineBackBtn.addEventListener('click', () => {
     if (document.getElementById('lightbox').classList.contains('open')) {
@@ -831,6 +837,7 @@ updateDisplay();
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Server error');
       setStatus('Rendering results…');
+      currentRecommendations = (data.recommendations || []).map(item => ({ ...item, source: 'main' }));
       renderResults(data.recommendations);
     } catch (err) {
       showError(err.message);
@@ -879,8 +886,54 @@ updateDisplay();
     });
 
     resultsCount.textContent = `${recs.length} works found`;
+    exportCsvBtn.disabled = recs.length === 0;
     resultsSection.classList.add('visible');
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  exportCsvBtn.addEventListener('click', exportCurrentRecommendations);
+
+  async function exportCurrentRecommendations() {
+    if (!currentRecommendations.length) {
+      showError('No recommendations are currently shown.');
+      return;
+    }
+
+    setStatus('Exporting recommendations CSV');
+    clearError();
+    try {
+      const res = await fetch('/api/recommendations/export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: 'baseline',
+          shown_items: currentRecommendations,
+          system_type: 'baseline',
+          seed_ids: selectedFilename ? [selectedFilename] : []
+        })
+      });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || 'Could not export CSV');
+      }
+      const blob = await res.blob();
+      const disposition = res.headers.get('Content-Disposition') || '';
+      const match = disposition.match(/filename="?([^"]+)"?/);
+      const filename = match ? match[1] : 'baseline_recommendations.csv';
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setStatus(`Exported ${filename}`);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      clearStatus();
+    }
   }
 
   // ── Lightbox ──

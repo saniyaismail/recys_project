@@ -1,0 +1,5 @@
+metric,baseline_mean,baseline_std,proposed_mean,proposed_std,improvement
+accuracy,2.85,0.799,4.283,0.715,1.433
+diversity,3.1,0.796,4,0.664,0.9
+novelty,2.95,0.852,4.1,0.656,1.15
+serendipity,3.05,0.769,4.167,0.615,1.117

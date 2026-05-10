@@ -1,0 +1,91 @@
+{
+  "pid": "PTTZHSQJE",
+  "startTime": "2026-05-10T16:17:08.350Z",
+  "rounds": {
+    "round_1": {
+      "setA_ratings": {
+        "displayedAs": "B",
+        "accuracy": 5,
+        "diversity": 5,
+        "novelty": 5,
+        "serendipity": 5
+      },
+      "setB_ratings": {
+        "displayedAs": "A",
+        "accuracy": 3,
+        "diversity": 5,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "swapped": true,
+      "pref_display": "Clearly Set B",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    },
+    "round_2": {
+      "setA_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 4,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "A",
+        "accuracy": 3,
+        "diversity": 4,
+        "novelty": 4,
+        "serendipity": 3
+      },
+      "swapped": true,
+      "pref_display": "About the same",
+      "pref_original": "About the same",
+      "comment": ""
+    },
+    "round_3": {
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 4,
+        "diversity": 5,
+        "novelty": 5,
+        "serendipity": 5
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 4,
+        "diversity": 5,
+        "novelty": 5,
+        "serendipity": 5
+      },
+      "swapped": false,
+      "pref_display": "About the same",
+      "pref_original": "About the same",
+      "comment": ""
+    }
+  },
+  "background": {
+    "age": "18–24",
+    "field": "Student — other",
+    "museum_freq": "Rarely",
+    "art_knowledge": "Novice",
+    "prior_app": "No",
+    "visual_priorities": [
+      "Shading style"
+    ]
+  },
+  "overall": {
+    "ab_relevance": null,
+    "ab_coherence": null,
+    "ab_inspiring": null,
+    "overall_diversity": null,
+    "overall_random": null,
+    "overall_discovery": null
+  },
+  "openFeedback": {
+    "criteria": "",
+    "wrong_results": "",
+    "ideal_system": "",
+    "other": ""
+  },
+  "submitTime": "2026-05-10T16:27:34.621Z"
+}

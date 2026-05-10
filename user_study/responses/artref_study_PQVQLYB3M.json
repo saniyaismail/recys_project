@@ -1,0 +1,93 @@
+{
+  "pid": "PQVQLYB3M",
+  "startTime": "2026-05-10T16:00:50.643Z",
+  "rounds": {
+    "round_1": {
+      "setA_ratings": {
+        "displayedAs": "B",
+        "accuracy": 5,
+        "diversity": 4,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "A",
+        "accuracy": 2,
+        "diversity": 4,
+        "novelty": 4,
+        "serendipity": 3
+      },
+      "swapped": true,
+      "pref_display": "Somewhat Set B",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    },
+    "round_2": {
+      "setA_ratings": {
+        "displayedAs": "A",
+        "accuracy": 4,
+        "diversity": 5,
+        "novelty": 3,
+        "serendipity": 4
+      },
+      "setB_ratings": {
+        "displayedAs": "B",
+        "accuracy": 3,
+        "diversity": 2,
+        "novelty": 2,
+        "serendipity": 3
+      },
+      "swapped": false,
+      "pref_display": "Somewhat Set A",
+      "pref_original": "Prefers original Set A",
+      "comment": ""
+    },
+    "round_3": {
+      "setA_ratings": {
+        "displayedAs": "B",
+        "accuracy": 2,
+        "diversity": 3,
+        "novelty": 2,
+        "serendipity": 2
+      },
+      "setB_ratings": {
+        "displayedAs": "A",
+        "accuracy": 4,
+        "diversity": 4,
+        "novelty": 4,
+        "serendipity": 4
+      },
+      "swapped": true,
+      "pref_display": "Somewhat Set A",
+      "pref_original": "Prefers original Set B",
+      "comment": ""
+    }
+  },
+  "background": {
+    "age": "Under 18",
+    "field": "Software / tech professional",
+    "museum_freq": "Rarely",
+    "art_knowledge": "Intermediate",
+    "prior_app": "Occasionally",
+    "visual_priorities": [
+      "Brushwork & texture",
+      "Lighting & mood",
+      "Subject matter"
+    ]
+  },
+  "overall": {
+    "ab_relevance": "Somewhat Set A",
+    "ab_coherence": "Somewhat Set A",
+    "ab_inspiring": "Somewhat Set A",
+    "overall_diversity": 4,
+    "overall_random": 4,
+    "overall_discovery": 5
+  },
+  "openFeedback": {
+    "criteria": "",
+    "wrong_results": "",
+    "ideal_system": "",
+    "other": ""
+  },
+  "submitTime": "2026-05-10T16:10:04.935Z"
+}
