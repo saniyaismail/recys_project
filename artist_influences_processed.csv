@@ -1,0 +1,115 @@
+artist,influence_artists,influence_artists_count,other_influences,other_influences_count
+Francisco de Zurbaran,Caravaggio,1,,0
+Ad Reinhardt,Piet Mondrian | Kazimir Malevich,2,Josef Albers,1
+David Burliuk,Aleksandra Ekster,1,"gardens-and-parks | Japan | Ogasawara | female-portraits | bathing-and-swimming | flowers-and-plants | Hamlet | Ophelia | William-Shakespeare | birth-and-death | animals | roads-and-vehicles | horses | cottages-and-farmhouses | animals | deserts-and-steppes | sunrise-and-sunset | horses | animals | countryside | couples | horses | animals | countryside | horses | fields-and-plains | walking | flowers-and-plants | mountains | houses-and-buildings | cliffs-and-rocks | fruits-and-vegetables | flowers-and-plants | spring | gardens-and-parks | Флорида | animals | cows | countryside | mealtimes | spring | forests-and-trees | cottages-and-farmhouses | Anna-Maria-Island | walking | female-portraits | group-portraits | female-portraits | children portraits | countryside | couples | conversations | female-portraits | Marusia-Burliuk | cottages-and-farmhouses | cliffs-and-rocks | houses-and-buildings | Bronx | walking | roads-and-vehicles | cottages-and-farmhouses | gardens-and-parks | Marusia-Burliuk | walking | countryside | walking | houses-and-buildings | Washington-DC | streets-and-squares | cottages-and-farmhouses | folk-architecture | animals | horses | gypsies | walking | animals | countryside | horses | cottages-and-farmhouses | Mount-Fuji | Japan | mountains | children portraits | Oleksandr Bogomazov | Victor Palmov | Alexander Khvostenko-Khvostov | Vasyl Yermylov | Vadym Meller | fields-and-plains | Japan | cottages-and-farmhouses | Almanac-""Archer"" | Приход весны и лета | gardens-and-parks | male-portraits | animals | horses | allegories-and-symbols | animals | allegories-and-symbols | horses | cossacks | forests-and-trees | cottages-and-farmhouses | fields-and-plains | rivers-and-waterfalls | Dniester | mountains | animals | allegories-and-symbols | countryside | horses | birds | ducks | flowers-and-plants | forests-and-trees | forests-and-trees | cliffs-and-rocks",118
+Fernand Leger,Henri Rousseau | Paul Cezanne | Henri Matisse,3,,0
+Franz Marc,El Greco,1,,0
+Henri Matisse,Edvard Munch | Alfred Sisley,2,Pierre-Auguste Renoir,1
+Lee Krasner,Pablo Picasso | Henri Matisse | Piet Mondrian | Willem de Kooning | Jackson Pollock,5,,0
+Mark Rothko,Edward Hopper | Ad Reinhardt | Caspar David Friedrich | Salvador Dali,4,,0
+Ossip Zadkine,Marc Chagall | Auguste Rodin,2,La Ruche,1
+Paul Klee,Edvard Munch | Franz Marc,2,Robert Delaunay | Expressionism,2
+Roy Lichtenstein,Fernand Leger,1,,0
+Salvador Dali,Pablo Picasso | Joan Miro | Max Ernst,3,Giorgio de Chirico | Arnold Böcklin | Yves Tanguy | Jean-Francois Millet | Dada | High Renaissance,6
+Theo van Doesburg,Gustav Klimt,1,,0
+Andy Warhol,Marcel Duchamp | Frank Stella,2,Robert Rauschenberg | Jasper Johns | John Cage | Georgia O'Keeffe | Man Ray | Dada | Abstract Expressionism,7
+Arshile Gorky,Pablo Picasso,1,Wassily Kandinsky,1
+Barnett Newman,Ad Reinhardt,1,,0
+Edward Ruscha,Edward Hopper,1,,0
+Frank Stella,Ad Reinhardt | Morris Louis | Fernand Leger,3,,0
+Gerhard Richter,Caspar David Friedrich | Jackson Pollock | Andy Warhol,3,Lucio Fontana | Robert Rauschenberg,2
+Gotthard Graubner,Caspar David Friedrich,1,,0
+Helen Frankenthaler,Hans Hofmann | Jackson Pollock | Willem de Kooning,3,Cubism | Abstract Expressionism,2
+Jackson Pollock,El Greco | Pablo Picasso | Paul Cezanne | Joan Miro | Chaim Soutine | David Alfaro Siqueiros | Salvador Dali,7,Thomas Hart Benton | Jose Clemente Orozco | Yves Tanguy | Native Art | Regionalism | Surrealism,6
+Joan Miro,Marc Chagall,1,,0
+Morris Louis,Helen Frankenthaler | Joan Miro | Jackson Pollock,3,,0
+Alexander Ivanov,Ilya Repin,1,,0
+Mikhail Vrubel,Sir Lawrence Alma-Tadema | Giovanni Bellini,2,Byzantine Art | Early Renaissance,2
+Pablo Picasso,Marc Chagall | Henri Rousseau | El Greco | Francisco Goya | Paul Gauguin | Paul Cezanne | Henri Matisse | Auguste Rodin,8,Nicolas Poussin | Pierre-Auguste Renoir,2
+Franz Kline,Jackson Pollock,1,,0
+Jean Metzinger,Henri Rousseau,1,,0
+Jean Dubuffet,Chaim Soutine,1,,0
+David Alfaro Siqueiros,Pablo Picasso | Georges Braque | Umberto Boccioni,3,Native Art | Cubism | Futurism,3
+Diego Rivera,Marc Chagall,1,Robert Delaunay,1
+Egon Schiele,Gustav Klimt | Vincent van Gogh | Jan Toorop | Edvard Munch,4,Wassily Kandinsky,1
+Kazimir Malevich,Aristarkh Lentulov,1,,0
+Adriaen van Ostade,Frans Hals,1,,0
+Aelbert Cuyp,Claude Lorrain,1,Jan Dirksz Both | Jan van Goyen,2
+Annibale Carracci,Raphael | Andrea del Sarto,2,Venetian School | Florentine School,2
+Anthony van Dyck,Paolo Veronese | Titian | Hans Holbein the Younger,3,,0
+Artemisia Gentileschi,Caravaggio,1,,0
+Canaletto,Bernardo Bellotto,1,,0
+Caravaggio,Giorgione | Titian,2,,0
+Claude Lorrain,Annibale Carracci,1,,0
+Diego Velazquez,Caravaggio | Titian,2,,0
+Frans Hals,Peter Paul Rubens | Anthony van Dyck,2,,0
+Gabriel Metsu,Gerrit Dou | Johannes Vermeer,2,,0
+Gerard Terborch,Diego Velazquez,1,,0
+Gustave Courbet,Rembrandt | Caravaggio | Diego Velazquez | Peter Paul Rubens | Francisco de Zurbaran,5,Baroque | Romanticism | Carolus-Duran,3
+Hendrick Terbrugghen,Caravaggio,1,,0
+Jacob Jordaens,Caravaggio,1,,0
+Jan Steen,Isaac van Ostade | Adriaen van Ostade,2,Jan Miense Molenaer,1
+Johannes Vermeer,Gerrit Dou | Gerard Terborch | Pieter de Hooch | Caravaggio,4,Carel Fabritius | Caravaggisti,2
+Joshua Reynolds,Diego Velazquez,1,Jacob van Ruisdael,1
+Judith Leyster,Frans Hals,1,,0
+Peter Paul Rubens,Titian | Pieter Bruegel the Elder | Caravaggio | Hans Holbein the Younger,4,,0
+Pieter de Hooch,Gerrit Dou,1,Carel Fabritius,1
+Rembrandt,Peter Paul Rubens | Caravaggio | Titian,3,Caravaggisti,1
+Paul Gauguin,Camille Pissarro | Raphael | Paul Cezanne | Alfred Sisley,4,Edgar Degas | Giotto | Jean Auguste Dominique Ingres | Eugene Delacroix | Edouard Manet,5
+Ellsworth Kelly,Paul Cezanne | Paul Klee | Pablo Picasso | Constantin Brancusi,4,Jean Arp,1
+Marcel Duchamp,Andy Warhol,1,Hiroshi Sugimoto | Damien Hirst,2
+Robert Morris,Jackson Pollock | Constantin Brancusi,2,,0
+El Lissitzky,Marc Chagall,1,,0
+Eric Fischl,Lucian Freud,1,,0
+Jamie Wyeth,Andy-Warhol,1,male-portraits | famous-people | instruments-and-mechanisms | cottages-and-farmhouses | Artists2/Jamie Wyeth/Iris At Sea 1994.jpg | gardens-and-parks | rooster | allegories-and-symbols | characters-and-emotions | female-portraits | furniture-and-decoration | skeletons-and-skulls | allegories-and-symbols | Monhegan | animals | pigs | animals | winter | railway | pigs | animals | railway | pigs | forests-and-trees | animals | birds | fields-and-plains | cows | animals | cows | rivers-and-waterfalls | forests-and-trees | famous-people | female-portraits | haystacks | allegories-and-symbols | dishware-and-cutlery | folk-architecture | male-portraits | famous-people | characters-and-emotions | male-portraits,42
+Lucian Freud,Gustave Courbet | Otto Dix,2,Alberto Giacometti | George Grosz | Francis Bacon | New Objectivity (Neue Sachlichkeit),4
+Ernst Ludwig Kirchner,Edvard Munch,1,,0
+Max Beckmann,Edvard Munch | Henri Rousseau,2,,0
+Max Ernst,Salvador Dali,1,Arnold Böcklin,1
+Paul Cezanne,Gustave Courbet | El Greco | Charles-Francois Daubigny,3,Nicolas Poussin | Pierre-Auguste Renoir,2
+Piet Mondrian,Vincent van Gogh | Paul Cezanne | Pablo Picasso,3,Cubism | Jacob van Ruisdael,2
+Umberto Boccioni,David Alfaro Siqueiros,1,,0
+Andrea Mantegna,Rembrandt,1,,0
+Antonello da Messina,Rogier van der Weyden | Jan van Eyck | Piero della Francesca | Giovanni Bellini,4,,0
+Domenico Ghirlandaio,Hugo van der Goes,1,,0
+Donatello,Auguste Rodin,1,Giacomo Manzu,1
+Leonardo da Vinci,Piero della Francesca | Masaccio | Filippo Lippi | Hugo van der Goes,4,,0
+Sandro Botticelli,Masaccio,1,,0
+George Segal,Edward Hopper,1,,0
+Amedeo Modigliani,Pablo Picasso | Paul Cezanne | Henri de Toulouse-Lautrec,3,Native Art,1
+Chaim Soutine,Rembrandt | Francisco Goya | Gustave Courbet | Henri Matisse | Paul Cezanne,5,,0
+Edvard Munch,Paul Gauguin | Vincent van Gogh | Henri de Toulouse-Lautrec | Georges Seurat | Caspar David Friedrich,5,,0
+Max Pechstein,Vincent van Gogh | Henri Matisse,2,Les Fauves,1
+Oskar Kokoschka,Gustav Klimt,1,,0
+Lorenzo Lotto,Giorgione,1,,0
+Michelangelo,Masaccio,1,Giotto,1
+Raphael,Albrecht Durer | Paolo Uccello | Luca Signorelli | Michelangelo | Hans Memling,5,,0
+Titian,Albrecht Durer | Giorgione | Raphael | Michelangelo,4,,0
+Alfred Sisley,John Constable | Gustave Courbet | Henri Rousseau | Thomas Gainsborough,4,J.M.W. Turner | Camille Corot,2
+Auguste Rodin,Michelangelo | Donatello,2,,0
+Childe Hassam,Georges Seurat | James McNeill Whistler,2,Claude Monet | J.M.W. Turner | Pierre-Auguste Renoir | Barbizon school,4
+Gustave Caillebotte,Alfred Sisley,1,,0
+Ilya Repin,Alexander Ivanov | Rembrandt | Frans Hals | Diego Velazquez,4,Edouard Manet,1
+Maurice Prendergast,Childe Hassam,1,,0
+Richard Serra,Constantin Brancusi,1,,0
+Frida Kahlo,Amedeo Modigliani | Diego Rivera | David Alfaro Siqueiros,3,Jose Clemente Orozco | Surrealism,2
+Francisco Goya,Albrecht Durer | Diego Velazquez,2,,0
+Albrecht Durer,Andrea Mantegna | Rogier van der Weyden,2,,0
+Gerard David,Hugo van der Goes,1,,0
+Hans Memling,Rogier van der Weyden | Jan van Eyck,2,,0
+Hugo van der Goes,Petrus Christus | Dirk Bouts,2,,0
+Jan van Eyck,Robert Campin,1,Gothic Art,1
+Martin Schongauer,Hugo van der Goes | Rogier van der Weyden,2,,0
+Petrus Christus,Jan van Eyck,1,,0
+Rogier van der Weyden,Jan van Eyck,1,,0
+Ivan Shishkin,Caspar David Friedrich,1,,0
+Giovanni Battista Tiepolo,Rembrandt | Tintoretto | Paolo Veronese,3,,0
+Thomas Gainsborough,Anthony van Dyck,1,Jacob van Ruisdael,1
+Caspar David Friedrich,Arkhip Kuindzhi | Ivan Shishkin | Mark Rothko | Gerhard Richter | Gotthard Graubner | Edvard Munch,6,Arnold Böcklin | Hudson River School | Surrealism | Knud Baade,4
+Dante Gabriel Rossetti,Ford Madox Brown,1,Ambrogio Lorenzetti | Paolo Veneziano,2
+Ford Madox Brown,William Holman Hunt | John Everett Millais | Hans Holbein the Younger,3,,0
+John Constable,Claude Lorrain | Thomas Gainsborough | Peter Paul Rubens | Annibale Carracci,4,Jacob van Ruisdael,1
+Marc Chagall,Jean Metzinger | Albert Gleizes | Leon Bakst | Paul Gauguin | Pablo Picasso | Henri Matisse | Chaim Soutine,7,Robert Delaunay | Cubism,2
+William Turner,Antoine Watteau,1,Horace Vernet | Jacob van Ruisdael,2
+Parmigianino,Albrecht Durer,1,,0
+Edward Hopper,Childe Hassam,1,Robert Henri | William Merritt Chase | Edouard Manet | Edgar Degas | Impressionism,5
