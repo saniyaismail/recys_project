@@ -1014,7 +1014,11 @@
     selectedSaveIds.clear();
     exportCsvBtn.disabled = currentRecommendations.length === 0;
     saveSelectedBtn.style.display = '';
-    renderMetrics(metrics);
+    // Metrics are still returned by the API/export flow, but hidden from the
+    // recommendations page for now.
+    // renderMetrics(metrics);
+    metricsPanel.classList.remove('visible');
+    metricsGrid.innerHTML = '';
     mainItems.forEach((item, index) => gallery.appendChild(artworkCard(item, index, true)));
     resultsCount.textContent = `${items.length} works`;
     if (exploratoryItems.length) {
@@ -1166,7 +1170,9 @@
     card.className = 'art-card';
     const artist = cleanText(item.artist || '');
     const imageUrl = `/api/image?path=${encodeURIComponent(item.filepath || item.image_path || '')}`;
-    const badge = showScore && item.score !== undefined ? `${Math.round(item.score * 100)}%` : index + 1;
+    // Keep score display disabled for now; show list rank instead.
+    // const badge = showScore && item.score !== undefined ? `${Math.round(item.score * 100)}%` : index + 1;
+    const badge = index + 1;
 
     card.innerHTML = `
       <div class="art-img-wrap">

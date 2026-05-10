@@ -1,0 +1,6 @@
+before_csv,after_csv,before_main_count,after_main_count,before_relevance,after_relevance,personalization_gain
+evaluation/proposed/proposed_1.csv,evaluation/proposed/proposed_after_1.csv,10,10,0.7294603172211536,0.7429858598052008,0.013525542584047257
+evaluation/proposed/proposed_2.csv,evaluation/proposed/proposed_after_2.csv,10,10,0.6993439444585834,0.7116173639820345,0.012273419523451068
+evaluation/proposed/proposed_3.csv,evaluation/proposed/proposed_after_3.csv,10,10,0.7237998821933708,0.7413694151638893,0.017569532970518553
+evaluation/proposed/proposed_4.csv,evaluation/proposed/proposed_after_4.csv,10,10,0.5940254983944351,0.6217218509668591,0.027696352572423977
+evaluation/proposed/proposed_5.csv,evaluation/proposed/proposed_after_5.csv,10,10,0.62412606512093,0.6408279371507715,0.016701872029841414

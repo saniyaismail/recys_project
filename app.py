@@ -23,6 +23,7 @@ app = Flask(__name__, static_folder="static")
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 UPLOAD_DIR = DATA_DIR / "uploads"
+EXPORT_DIR = DATA_DIR / "recommendation_exports"
 DB_PATH = DATA_DIR / "artref_profiles.sqlite3"
 FEEDBACK_PATH = DATA_DIR / "user_feedback.json"
 
@@ -81,7 +82,7 @@ METADATA_INDEX: dict[str, dict] | None = None
 ALPHA = 0.2
 INFLUENCE_FEEDBACK_STRENGTH = 0.2
 TOP_INFLUENTIAL_ARTISTS = 3
-TOP_INFLUENCE_IMAGES = 6
+TOP_INFLUENCE_IMAGES = 10
 DEFAULT_WEIGHTS = {dimension: 1.0 / len(DIMENSION_NAMES) for dimension in DIMENSION_NAMES}
 
 
@@ -92,6 +93,7 @@ def utc_now() -> str:
 def init_storage() -> None:
     DATA_DIR.mkdir(exist_ok=True)
     UPLOAD_DIR.mkdir(exist_ok=True)
+    EXPORT_DIR.mkdir(exist_ok=True)
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
             """
@@ -327,11 +329,52 @@ def weighted_harmonic_mean(scores: dict[str, float], weights: dict[str, float]) 
     return float(weighted_total / denominator) if denominator else 0.0
 
 
+def sim_eval(attrs_a: dict, attrs_b: dict) -> float:
+    """
+    Fixed evaluation similarity from the metrics spec.
+
+    Retrieval may use personalized weights, but evaluation always uses uniform
+    dimension weights with the same harmonic aggregation framework.
+    """
+    return weighted_harmonic_mean(
+        dimension_similarity_scores(attrs_a, attrs_b),
+        DEFAULT_WEIGHTS,
+    )
+
+
 def find_feature_row_by_id(item_id: str) -> dict | None:
     for row in load_feature_rows():
         if row_item_id(row) == item_id:
             return row
     return None
+
+
+def find_feature_row_by_any_key(item_id: str) -> dict | None:
+    keys = {
+        str(item_id or ""),
+        Path(str(item_id or "")).name,
+        local_image_key(str(item_id or "")),
+    }
+    for row in load_feature_rows():
+        row_values = {
+            row_item_id(row),
+            row_filepath(row),
+            Path(row_filepath(row)).name,
+            local_image_key(row_filepath(row)),
+        }
+        if keys & {value for value in row_values if value}:
+            return row
+    return None
+
+
+def attrs_for_artwork_item(item: dict) -> dict | None:
+    row = find_feature_row_by_id(str(item.get("id", "")))
+    if row is None:
+        return None
+    try:
+        return attrs_from_feature_row(row)
+    except Exception:
+        return None
 
 
 def save_user_artworks(user_id: int, artworks: list[dict]) -> None:
@@ -377,6 +420,13 @@ def get_event_item_ids(user_id: int, event_type: str) -> set[str]:
             (user_id, event_type),
         ).fetchall()
     return {str(row["item_id"]) for row in rows}
+
+
+def get_profile_source_item_ids(user_id: int) -> set[str]:
+    return (
+        get_event_item_ids(user_id, "upload")
+        | get_event_item_ids(user_id, "cold_start_like")
+    )
 
 
 def normalize_artist_name(name: str) -> str:
@@ -569,6 +619,43 @@ def local_image_key(path_value: str) -> str:
     return path.name
 
 
+def strip_upload_prefix(filename: str) -> str:
+    return re.sub(r"^\d+(?:\.\d+)?_", "", str(filename or ""))
+
+
+def exclusion_keys_for_value(value: str) -> set[str]:
+    raw = str(value or "").strip()
+    if not raw:
+        return set()
+    base_keys = {
+        raw,
+        Path(raw).name,
+        local_image_key(raw),
+    }
+    keys = set()
+    for key in base_keys:
+        if not key:
+            continue
+        keys.add(key)
+        keys.add(strip_upload_prefix(key))
+        keys.add(strip_upload_prefix(Path(key).name))
+    return keys - {""}
+
+
+def exclusion_keys_for_row(row: dict) -> set[str]:
+    keys = set()
+    for value in (row_item_id(row), row_filepath(row), row.get("filename"), row.get("image_name")):
+        keys.update(exclusion_keys_for_value(str(value or "")))
+    return keys
+
+
+def normalize_excluded_ids(excluded_ids: set[str] | None) -> set[str]:
+    keys = set()
+    for item_id in excluded_ids or set():
+        keys.update(exclusion_keys_for_value(str(item_id)))
+    return keys
+
+
 def build_image_index() -> dict[str, Path]:
     index: dict[str, Path] = {}
     if not WIKI_ART_ROOT.exists():
@@ -691,13 +778,12 @@ def recommend_from_profile(
     excluded_ids: set[str] | None = None,
     weights: dict[str, float] | None = None,
 ) -> list[dict]:
-    excluded_ids = excluded_ids or set()
+    excluded_keys = normalize_excluded_ids(excluded_ids)
     weights = normalize_weights(weights or DEFAULT_WEIGHTS)
     rows = load_feature_rows()
     scored = []
     for row in rows:
-        item_id = row_item_id(row)
-        if item_id in excluded_ids:
+        if exclusion_keys_for_row(row) & excluded_keys:
             continue
         try:
             candidate_attrs = attrs_from_feature_row(row)
@@ -709,6 +795,87 @@ def recommend_from_profile(
 
     scored.sort(key=lambda item: item[0], reverse=True)
     return [row_to_artwork(row, score) for score, row in scored[:top_n]]
+
+
+def evaluation_relevance(profile_attrs: dict, recommendations: list[dict]) -> float:
+    similarities = []
+    for item in recommendations:
+        attrs = attrs_for_artwork_item(item)
+        if attrs is None:
+            continue
+        similarities.append(sim_eval(profile_attrs, attrs))
+    return float(np.mean(similarities)) if similarities else 0.0
+
+
+def diversity_score(recommendations: list[dict]) -> float:
+    attrs_list = [
+        attrs
+        for attrs in (attrs_for_artwork_item(item) for item in recommendations)
+        if attrs is not None
+    ]
+    k = len(attrs_list)
+    if k <= 1:
+        return 0.0
+
+    total_difference = 0.0
+    comparisons = 0
+    for i, attrs_i in enumerate(attrs_list):
+        for j, attrs_j in enumerate(attrs_list):
+            if i == j:
+                continue
+            total_difference += 1.0 - sim_eval(attrs_i, attrs_j)
+            comparisons += 1
+    return float(total_difference / comparisons) if comparisons else 0.0
+
+
+def serendipity_score(
+    profile_attrs: dict,
+    main_recommendations: list[dict],
+    influence_recommendations: list[dict],
+) -> float:
+    main_attrs = [
+        attrs
+        for attrs in (attrs_for_artwork_item(item) for item in main_recommendations)
+        if attrs is not None
+    ]
+    if not main_attrs:
+        return 0.0
+
+    item_scores = []
+    for item in influence_recommendations:
+        influence_attrs = attrs_for_artwork_item(item)
+        if influence_attrs is None:
+            continue
+        relevance = sim_eval(profile_attrs, influence_attrs)
+        nearest_main_similarity = max(
+            sim_eval(influence_attrs, main_attrs_item)
+            for main_attrs_item in main_attrs
+        )
+        unexpectedness = 1.0 - nearest_main_similarity
+        item_scores.append(relevance * unexpectedness)
+    return float(np.mean(item_scores)) if item_scores else 0.0
+
+
+def evaluation_metrics(
+    profile_attrs: dict,
+    main_recommendations: list[dict],
+    influence_recommendations: list[dict],
+    before_recommendations: list[dict],
+) -> dict:
+    rel_before = evaluation_relevance(profile_attrs, before_recommendations)
+    rel_after = evaluation_relevance(profile_attrs, main_recommendations)
+    return {
+        "diversity": diversity_score(main_recommendations),
+        "serendipity": serendipity_score(
+            profile_attrs,
+            main_recommendations,
+            influence_recommendations,
+        ),
+        "personalization_gain": rel_after - rel_before,
+        "relevance_before": rel_before,
+        "relevance_after": rel_after,
+        "evaluation_weights": dict(DEFAULT_WEIGHTS),
+    }
 
 
 def top_influential_artists(
@@ -748,7 +915,7 @@ def influence_recommendations_from_profile(
     excluded_ids: set[str] | None = None,
     top_n: int = TOP_INFLUENCE_IMAGES,
 ) -> list[dict]:
-    excluded_ids = excluded_ids or set()
+    excluded_keys = normalize_excluded_ids(excluded_ids)
     feature_groups = feature_rows_by_artist()
     dataset_artist_keys = set(feature_groups.keys())
     direct_matches = top_influential_artists(profile_attrs, weights)
@@ -767,7 +934,7 @@ def influence_recommendations_from_profile(
                 continue
             for row in feature_groups[influence_key]:
                 item_id = row_item_id(row)
-                if item_id in excluded_ids or item_id in seen_ids:
+                if exclusion_keys_for_row(row) & excluded_keys or item_id in seen_ids:
                     continue
                 try:
                     candidate_attrs = attrs_from_feature_row(row)
@@ -827,6 +994,7 @@ def baseline_recommend(liked_ids: list[str], top_n: int) -> list[dict]:
 
     cos_mat = np.load(COS_MAT_PATH)
     indices = []
+    excluded_keys = set()
     for liked_id in liked_ids:
         matches = [
             index
@@ -835,7 +1003,12 @@ def baseline_recommend(liked_ids: list[str], top_n: int) -> list[dict]:
         ]
         if not matches:
             raise ValueError(f"Painting not found in manifest: {liked_id}")
-        indices.append(matches[0])
+        match_index = matches[0]
+        indices.append(match_index)
+        matched_row = manifest_rows[match_index]
+        excluded_keys.update(exclusion_keys_for_value(liked_id))
+        excluded_keys.update(exclusion_keys_for_value(str(matched_row.get("filename") or "")))
+        excluded_keys.update(exclusion_keys_for_value(str(matched_row.get("filepath") or "")))
 
     scores = []
     for index in indices:
@@ -843,11 +1016,17 @@ def baseline_recommend(liked_ids: list[str], top_n: int) -> list[dict]:
         score[index] = 0
         scores.append(score)
     avg_score = np.mean(scores, axis=0)
-    top_indices = np.argsort(avg_score)[::-1][:top_n]
+    ranked_indices = np.argsort(avg_score)[::-1]
 
     results = []
-    for index in top_indices:
+    for index in ranked_indices:
         row = manifest_rows[int(index)]
+        row_keys = set()
+        row_keys.update(exclusion_keys_for_value(str(row.get(id_col, index))))
+        row_keys.update(exclusion_keys_for_value(str(row.get("filename") or "")))
+        row_keys.update(exclusion_keys_for_value(str(row.get("filepath") or "")))
+        if row_keys & excluded_keys:
+            continue
         results.append(
             {
                 "id": str(row.get(id_col, index)),
@@ -859,6 +1038,8 @@ def baseline_recommend(liked_ids: list[str], top_n: int) -> list[dict]:
                 "score": float(avg_score[index]),
             }
         )
+        if len(results) >= top_n:
+            break
     return results
 
 
@@ -955,18 +1136,30 @@ def api_profile_upload():
             log_profile_event(user["id"], "upload", file.filename)
 
     feedback = get_user_feedback(user["username"])
-    excluded_ids = get_saved_artwork_ids(user["id"])
+    uploaded_ids = {
+        str(file.filename)
+        for file in files
+        if file and file.filename
+    }
+    profile_source_ids = get_profile_source_item_ids(user["id"]) | uploaded_ids
+    excluded_ids = get_saved_artwork_ids(user["id"]) | profile_source_ids
     recommendations = recommend_from_profile(
         profile["attrs"],
         top_n,
         excluded_ids=excluded_ids,
         weights=feedback["weights"],
     )
+    before_recommendations = recommend_from_profile(
+        profile["attrs"],
+        top_n,
+        excluded_ids=excluded_ids,
+        weights=DEFAULT_WEIGHTS,
+    )
     main_ids = {item["id"] for item in recommendations}
     influence_recommendations = influence_recommendations_from_profile(
         profile["attrs"],
         feedback["weights"],
-        excluded_ids=excluded_ids | main_ids | get_event_item_ids(user["id"], "cold_start_like"),
+        excluded_ids=excluded_ids | main_ids,
     )
     return jsonify(
         {
@@ -977,6 +1170,12 @@ def api_profile_upload():
             },
             "recommendations": recommendations,
             "influence_recommendations": influence_recommendations,
+            "evaluation_metrics": evaluation_metrics(
+                profile["attrs"],
+                recommendations,
+                influence_recommendations,
+                before_recommendations,
+            ),
             "feedback": {
                 "weights": feedback["weights"],
                 "saved_count": len(feedback["saved_images"]),
@@ -1067,12 +1266,19 @@ def api_profile_cold_start():
 
     # Exclude the seed artworks from the recommendation list.
     feedback = get_user_feedback(user["username"])
-    excluded_ids = set(liked_ids) | get_saved_artwork_ids(user["id"])
+    profile_source_ids = get_profile_source_item_ids(user["id"]) | set(liked_ids)
+    excluded_ids = get_saved_artwork_ids(user["id"]) | profile_source_ids
     recommendations = recommend_from_profile(
         profile["attrs"],
         top_n,
         excluded_ids=excluded_ids,
         weights=feedback["weights"],
+    )
+    before_recommendations = recommend_from_profile(
+        profile["attrs"],
+        top_n,
+        excluded_ids=excluded_ids,
+        weights=DEFAULT_WEIGHTS,
     )
     main_ids = {item["id"] for item in recommendations}
     influence_recommendations = influence_recommendations_from_profile(
@@ -1089,6 +1295,12 @@ def api_profile_cold_start():
             },
             "recommendations": recommendations,
             "influence_recommendations": influence_recommendations,
+            "evaluation_metrics": evaluation_metrics(
+                profile["attrs"],
+                recommendations,
+                influence_recommendations,
+                before_recommendations,
+            ),
             "feedback": {
                 "weights": feedback["weights"],
                 "saved_count": len(feedback["saved_images"]),
@@ -1111,23 +1323,36 @@ def api_recommend_profile():
         return jsonify({"error": "No profile exists for this user yet."}), 404
 
     feedback = get_user_feedback(user["username"])
-    excluded_ids = get_saved_artwork_ids(user["id"])
+    profile_source_ids = get_profile_source_item_ids(user["id"])
+    excluded_ids = get_saved_artwork_ids(user["id"]) | profile_source_ids
     recommendations = recommend_from_profile(
         profile["attrs"],
         top_n,
         excluded_ids=excluded_ids,
         weights=feedback["weights"],
     )
+    before_recommendations = recommend_from_profile(
+        profile["attrs"],
+        top_n,
+        excluded_ids=excluded_ids,
+        weights=DEFAULT_WEIGHTS,
+    )
     main_ids = {item["id"] for item in recommendations}
     influence_recommendations = influence_recommendations_from_profile(
         profile["attrs"],
         feedback["weights"],
-        excluded_ids=excluded_ids | main_ids | get_event_item_ids(user["id"], "cold_start_like"),
+        excluded_ids=excluded_ids | main_ids,
     )
     return jsonify(
         {
             "recommendations": recommendations,
             "influence_recommendations": influence_recommendations,
+            "evaluation_metrics": evaluation_metrics(
+                profile["attrs"],
+                recommendations,
+                influence_recommendations,
+                before_recommendations,
+            ),
             "feedback": {
                 "weights": feedback["weights"],
                 "saved_count": len(feedback["saved_images"]),
@@ -1267,6 +1492,114 @@ def api_saved_artworks(username: str):
                 "saved_count": len(feedback["saved_images"]),
             },
         }
+    )
+
+
+@app.route("/api/recommendations/export", methods=["POST"])
+def api_export_recommendations():
+    data = request.get_json(force=True)
+    username = str(data.get("username") or "anonymous").strip() or "anonymous"
+    shown_items = data.get("shown_items", [])
+    system_type = str(data.get("system_type") or "proposed").strip() or "proposed"
+    seed_ids = data.get("seed_ids", [])
+
+    if not shown_items:
+        return jsonify({"error": "No recommendations are currently shown."}), 400
+
+    exported_at = utc_now()
+    profile = None
+    feedback = None
+    user = get_user(username)
+    if user is not None:
+        profile = get_profile(user["id"])
+        feedback = get_user_feedback(user["username"])
+    if profile is None and seed_ids:
+        seed_attrs = []
+        for seed_id in seed_ids:
+            row = find_feature_row_by_any_key(str(seed_id))
+            if row is not None:
+                try:
+                    seed_attrs.append(attrs_from_feature_row(row))
+                except Exception:
+                    pass
+        if seed_attrs:
+            profile = {
+                "attrs": average_attrs(seed_attrs),
+                "num_items": len(seed_attrs),
+                "creation_method": "seed_image",
+                "updated_at": exported_at,
+            }
+
+    safe_username = secure_filename(username) or "anonymous"
+    timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    safe_system_type = secure_filename(system_type) or "recommendations"
+    export_path = EXPORT_DIR / f"{safe_username}_{safe_system_type}_recommendations_{timestamp}.csv"
+    profile_json = json.dumps(profile["attrs"], sort_keys=True) if profile else ""
+
+    fieldnames = [
+        "exported_at",
+        "username",
+        "system_type",
+        "seed_ids",
+        "profile_num_items",
+        "profile_creation_method",
+        "profile_updated_at",
+        "profile_json",
+        "feedback_weights_json",
+        "rank",
+        "recommendation_type",
+        "id",
+        "filename",
+        "artist",
+        "genre",
+        "filepath",
+        "matched_artist",
+        "influence_artist",
+        "explanation",
+    ]
+
+    main_rank = 0
+    influence_rank = 0
+    with export_path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        for item in shown_items:
+            source = "influence" if item.get("source") == "influence" else "main"
+            if source == "influence":
+                influence_rank += 1
+                rank = influence_rank
+            else:
+                main_rank += 1
+                rank = main_rank
+            writer.writerow(
+                {
+                    "exported_at": exported_at,
+                    "username": username,
+                    "system_type": system_type,
+                    "seed_ids": "|".join(str(item) for item in seed_ids),
+                    "profile_num_items": profile["num_items"] if profile else "",
+                    "profile_creation_method": profile["creation_method"] if profile else "",
+                    "profile_updated_at": profile["updated_at"] if profile else "",
+                    "profile_json": profile_json,
+                    "feedback_weights_json": json.dumps(feedback["weights"], sort_keys=True) if feedback else "",
+                    "rank": rank,
+                    "recommendation_type": source,
+                    "id": item.get("id", ""),
+                    "filename": item.get("filename", ""),
+                    "artist": item.get("artist", ""),
+                    "genre": item.get("genre", ""),
+                    "filepath": item.get("filepath") or item.get("image_path", ""),
+                    "matched_artist": item.get("matched_artist", ""),
+                    "influence_artist": item.get("influence_artist", ""),
+                    "explanation": item.get("explanation", ""),
+                }
+            )
+
+    return send_file(
+        export_path,
+        mimetype="text/csv",
+        as_attachment=True,
+        download_name=export_path.name,
     )
 
 

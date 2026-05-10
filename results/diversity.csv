@@ -1,0 +1,7 @@
+proposed_csv,baseline_csv,proposed_main_count,baseline_main_count,proposed_diversity,baseline_diversity,diversity_difference
+evaluation/proposed/proposed_1.csv,evaluation/baseline/baseline_1.csv,10,10,0.3391634849049179,0.7194010115225324,-0.38023752661761456
+evaluation/proposed/proposed_2.csv,evaluation/baseline/baseline_2.csv,10,10,0.30047496345924274,0.5645840801936634,-0.2641091167344206
+evaluation/proposed/proposed_3.csv,evaluation/baseline/baseline_3.csv,10,10,0.28119205946773385,0.7973854729867754,-0.5161934135190416
+evaluation/proposed/proposed_4.csv,evaluation/baseline/baseline_4.csv,10,10,0.399262541952585,0.6881112397061724,-0.2888486977535874
+evaluation/proposed/proposed_5.csv,evaluation/baseline/baseline_5.csv,10,10,0.4244804188883161,0.7777533352730992,-0.3532729163847831
+
